@@ -1,0 +1,15 @@
+psycopg2-binary
+neo4j
+#pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+
+transformers
+wikitextparser
+html2text
+GPUtil
+pykeen
+networkx
+psutil
+mwparserfromhell
+scikit-learn
+kmeans_pytorch
+more_itertools
