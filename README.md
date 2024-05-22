@@ -71,12 +71,12 @@ using [A Brief History of Human Time project](https://medialab.github.io/bhht-da
 
 For the detail of each set, please refer to the following table:
 
-| # | filename           | output file | #roots    | #smmary_edges  | #nodes | #edges | roots category distribution                                                                                                                                              |
-|---|--------------------|-------------|-----------|----------------|--------|--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1 | ./seed_nodes/1.csv | 1.pkl       | 500 roots | 5000 summaries | 1000   | 1000   | actor=150 <br/> film=41 <br/> writer=59 <br/> novelist=24 <br/> screenwriter=17 <br/> poet=40 <br/> painters=61 <br/> singer=72 <br/> composer=36                        |
-| 2 | ./seed_nodes/2.csv | 2.pkl       | 500 roots | 5000 summaries | 1000   | 1000   | actor=411 <br/> film=89                                                                                                                                                  |
-| 3 | ./seed_nodes/3.csv | 3.pkl       | 500 roots | 5000 summaries | 1000   | 1000   | sport=21 <br/> journalist=15 <br/>  politician=125 <br/>  football=157 <br/>  actor=58 <br/> writer=29 <br/> painter=23 <br/> singer=27 <br/> player=26 <br/> lawyer=19  |
-| 4 | ./seed_nodes/4.csv | 4.pkl       | 499 roots | 5000 summaries | 1000   | 1000   | sport=20 <br/> journalist=23 <br/>  politician=87 <br/>  football=25 <br/>  actor=142 <br/> writer=50 <br/> painter=23 <br/> singer=69 <br/> player=32 <br/> athletic=28 |
+| # | output file | #roots    | #smmary_edges  | #nodes | #edges | roots category distribution                                                                                                                                              |
+|---|-------------|-----------|----------------|--------|--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1 | 1.pkl       | 500 roots | 5000 summaries | 1000   | 1000   | actor=150 <br/> film=41 <br/> writer=59 <br/> novelist=24 <br/> screenwriter=17 <br/> poet=40 <br/> painters=61 <br/> singer=72 <br/> composer=36                        |
+| 2 | 2.pkl       | 500 roots | 5000 summaries | 1000   | 1000   | actor=411 <br/> film=89                                                                                                                                                  |
+| 3 | 3.pkl       | 500 roots | 5000 summaries | 1000   | 1000   | sport=21 <br/> journalist=15 <br/>  politician=125 <br/>  football=157 <br/>  actor=58 <br/> writer=29 <br/> painter=23 <br/> singer=27 <br/> player=26 <br/> lawyer=19  |
+| 4 | 4.pkl       | 499 roots | 5000 summaries | 1000   | 1000   | sport=20 <br/> journalist=23 <br/>  politician=87 <br/>  football=25 <br/>  actor=142 <br/> writer=50 <br/> painter=23 <br/> singer=69 <br/> player=32 <br/> athletic=28 |
 
 **Keep in mind that by providing a new set of seed nodes, you can generate the output for your own dataset.**
 
@@ -132,8 +132,25 @@ print(next(iter(G.edges(data=True))))
 '''
 ```
 
-- **SQLite Database**: Contains metadata including labels, descriptions, abstracts, titles, and predicates.
-
+## SQLite Database
+Metadata info including labels, descriptions, abstracts, titles, and predicates.
+- **Entities Table**:
+  | column name | description |
+  |-------------|-------------|
+  | qid | Wikidata id |
+  | wikipedia_id | Wikipedia id (nullable) |
+  | wikipedia_title | Wikipedia title (nullable) |
+  | wikipedia_page_abstract | abstract section of wikipedia page (nullable) |
+  | wikidata_label | Wikidata label info (nullable) |
+  | wikidata_desc | Wikidata description info (nullable) |
+- **Predicates Table**:
+  | column name | description |
+  |-------------|-------------|
+  | predicate_id | Wikidata predicate id |
+  | label | Wikidata predicate label |
+  | description | Wikidata predicate description |
+  
+- 
 ## Installation
 
 To get started with this project, clone the repository and install the necessary dependencies using Poetry.

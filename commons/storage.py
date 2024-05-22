@@ -495,3 +495,73 @@ def fetch_shortest_paths(pairs: list[tuple[str, str]], session) -> list[list[tup
         results.append(path)
 
     return results
+
+
+@manage_neo4j_session
+def check_and_create_projection(session):
+    result = session.run("CALL gds.graph.exists('random_walk_projector') YIELD exists RETURN exists")
+    exists = result.single()['exists']
+
+    if not exists:
+        create_projection_query = """
+        CALL gds.graph.project(
+          'random_walk_projector',
+          'WikiEntity',
+          {
+            HAS_TYPE: {
+                  type: 'HAS_TYPE',
+              orientation: 'UNDIRECTED'
+            }
+          }
+        )
+        YIELD graphName, nodeCount, relationshipCount
+        RETURN graphName, nodeCount, relationshipCount;
+        """
+        session.run(create_projection_query)
+
+
+@manage_neo4j_session
+def fetch_random_walk_paths(starting_node: str, walk_length: int = 3, limit: int = 1000, session=None) -> list[
+    list[tuple[str, str, str]]]:
+    walk_limit = limit + int(limit * 0.2)
+    paths = list()
+    query = """ 
+        MATCH (e:WikiEntity {entityName: $starting_node})
+        CALL gds.randomWalk.stream(
+          'random_walk_projector',
+          {
+            sourceNodes: e,
+            walkLength: $walk_length,
+            walksPerNode: $limit,
+            concurrency: 4
+          }
+        )
+        YIELD path
+        WITH [node IN nodes(path) | node.entityName] AS path_nodes
+        UNWIND range(0, size(path_nodes) - 2) AS i
+        WITH DISTINCT path_nodes, path_nodes[i] AS startNode, path_nodes[i+1] AS endNode
+        MATCH (s:WikiEntity {entityName: startNode}), (t:WikiEntity {entityName: endNode})
+        WITH path_nodes, 
+          apoc.coll.randomItem(
+            [(s)-[r:HAS_TYPE]->(t) | {s: s.entityName, p: r.type, t: t.entityName}] + 
+            [(t)-[r:HAS_TYPE]->(s) | {s: t.entityName, p: r.type, t: s.entityName}]
+          ) AS edge
+        WITH DISTINCT path_nodes, collect(edge) AS edges
+        RETURN {nodes: path_nodes, edges: edges} AS path_info
+    """
+
+    if session is None:
+        raise ValueError("A valid Neo4j session must be provided.")
+
+    records = session.run(query, starting_node=starting_node, walk_length=walk_length, limit=walk_limit)
+    counter = 0
+    for record in records:
+        for p in record:
+            counter += 1
+            if counter > limit:
+                break
+            path = set()
+            for edge in p['edges']:
+                path.add((edge['s'], edge['p'], edge['t']))
+            paths.append(path)
+    return paths
