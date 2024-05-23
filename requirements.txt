@@ -5,11 +5,8 @@ neo4j
 transformers
 wikitextparser
 html2text
-GPUtil
-pykeen
 networkx
-psutil
 mwparserfromhell
 scikit-learn
-kmeans_pytorch
 more_itertools
+rdflib

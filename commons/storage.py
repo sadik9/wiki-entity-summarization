@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import logging
 import os
 import re
+import sqlite3
 from functools import lru_cache
 from pathlib import Path
 from functools import wraps
@@ -15,6 +17,8 @@ from neo4j import GraphDatabase, Driver, Session
 from dotenv import load_dotenv
 import datetime as dt
 import atexit
+
+from commons.utils import extract_raw_abstract
 
 load_dotenv(os.path.join(Path(__file__).resolve().parent.parent, ".env"))
 POSTGRES_HOST = os.getenv("DB_HOST")
@@ -141,6 +145,73 @@ def fetch_predicate_metadata(predicate_id: str) -> tuple(str, str) | None:
         if connection:
             postgresql_pool.putconn(connection)
     return record
+
+
+def fetch_entities_metadata(entity_ids: list[str]) -> list[tuple[str, str, str, int, str]]:
+    connection = None
+    results = set()
+    try:
+        connection = postgresql_pool.getconn()
+        if connection:
+            with connection.cursor() as cursor:
+                for entities in batched(entity_ids, 1000):
+                    cursor.execute(
+                        f"""
+                        SELECT DISTINCT ON (wd.name)
+                        wd.name,
+                        wd.label,
+                        wd.description,
+                        wp.id,
+                        wp.title
+                        FROM
+                            subjects wd
+                            LEFT JOIN wiki_page_to_wiki_data_mappings m ON wd.name = m.wikidata_id
+                            LEFT JOIN wikipedia_pages wp ON m.wikipedia_id = wp.id
+                        WHERE
+                            wd.name IN %s
+                        ORDER BY
+                            wd.name,
+                            (wp.id IS NOT NULL) DESC
+                        """,
+                        (tuple(entities),)
+                    )
+                    records = cursor.fetchall()
+                    if records:
+                        for record in records:
+                            results.add(
+                                (
+                                    record[0], record[1], record[2], record[3], record[4],
+                                )
+                            )
+    except (Exception, psycopg2.DatabaseError) as error:
+        print("Error while fetching predicate metadata", error)
+    finally:
+        if connection:
+            postgresql_pool.putconn(connection)
+    return results
+
+
+def fetch_predicates_metadata(predicate_ids: list[str]) -> list[tuple[str, str, str]]:
+    connection = None
+    results = []
+    try:
+        connection = postgresql_pool.getconn()
+        if connection:
+            with connection.cursor() as cursor:
+                for predicates in batched(predicate_ids, 1000):
+                    cursor.execute(
+                        f"""SELECT property_id, property_label, description from predicates where property_id in %s""",
+                        (tuple(predicates),)
+                    )
+                    records = cursor.fetchall()
+                    if records:
+                        results.extend(records)
+    except (Exception, psycopg2.DatabaseError) as error:
+        print("Error while fetching predicate metadata", error)
+    finally:
+        if connection:
+            postgresql_pool.putconn(connection)
+    return results
 
 
 @lru_cache(maxsize=1024)
@@ -340,29 +411,17 @@ def fetch_first_neighbors(wikidata_id: str, session):
 
 
 @manage_neo4j_session
-def fetch_in_edges(wikidata_id: str, session) -> list[tuple[str, str, str]]:
+def fetch_node_degree(wikidata_id: str, session) -> int:
+    # fetch the degree of the given node
     query = """
-        MATCH (s:WikiEntity {entityName: $wikidata_id})-[r:HAS_TYPE]->(t:WikiEntity)
-        RETURN s.entityName AS s, r.type as p,t.entityName as t
-        """
-    result = []
-    records = session.run(query, wikidata_id=wikidata_id)
-    for record in records:
-        result.append((record['s'], record['p'], record['t']))
-    return result
-
-
-@manage_neo4j_session
-def fetch_out_edges(wikidata_id: str, session) -> list[tuple[str, str, str]]:
-    query = """
-            MATCH (s:WikiEntity)-[r:HAS_TYPE]->(t:WikiEntity {entityName: $wikidata_id})
-            RETURN s.entityName AS s, r.type as p,t.entityName as t
-            """
-    result = []
-    records = session.run(query, wikidata_id=wikidata_id)
-    for record in records:
-        result.append((record['s'], record['p'], record['t']))
-    return result
+        MATCH (s:WikiEntity {entityName: $wikidata_id})-[r:HAS_TYPE]-(t:WikiEntity)
+        RETURN count(r)
+    """
+    result = session.run(query, wikidata_id=wikidata_id).single()
+    if result:
+        return result[0]
+    else:
+        return 0
 
 
 @manage_neo4j_session
@@ -565,3 +624,109 @@ def fetch_random_walk_paths(starting_node: str, walk_length: int = 3, limit: int
                 path.add((edge['s'], edge['p'], edge['t']))
             paths.append(path)
     return paths
+
+
+def sqlite_connection(database_path):
+    conn = sqlite3.connect(database_path)
+    return conn
+
+
+def manage_sqlite_connection(func):
+    @wraps(func)
+    def wrapper(database_path, *args, **kwargs):
+        conn = sqlite_connection(database_path)
+        cursor = conn.cursor()
+        try:
+            result = func(*args, cursor=cursor, **kwargs)
+            conn.commit()
+            return result
+        finally:
+            cursor.close()
+            conn.close()
+
+    return wrapper
+
+
+@manage_sqlite_connection
+def create_metadata_tables(cursor):
+    cursor.execute(
+        """CREATE TABLE IF NOT EXISTS root_entities(
+                qid VARCHAR PRIMARY KEY, 
+                wikidata_label VARCHAR, 
+                wikidata_desc TEXT,
+                wikipedia_id INTEGER, 
+                wikipedia_title VARCHAR,
+                category VARCHAR,
+                user_click_counter LONG INTEGER,
+                gender VARCHAR,
+                summaries_counter INTEGER,
+                degree INTEGER
+        )"""
+    )
+    cursor.execute(
+        """CREATE TABLE IF NOT EXISTS entities(
+                qid VARCHAR PRIMARY KEY, 
+                wikidata_label VARCHAR, 
+                wikidata_desc TEXT,
+                wikipedia_id INTEGER, 
+                wikipedia_title VARCHAR
+        )"""
+    )
+    cursor.execute(
+        """CREATE TABLE IF NOT EXISTS predicates(
+                property_id VARCHAR PRIMARY KEY,
+                property_label VARCHAR,
+                description TEXT
+        )"""
+    )
+    cursor.execute('CREATE INDEX IF NOT EXISTS idx_entities_wikipedia_id ON entities (wikipedia_id)')
+    cursor.execute('CREATE INDEX IF NOT EXISTS idx_entities_wikipedia_title ON entities (wikipedia_title)')
+
+
+@manage_sqlite_connection
+def insert_root_entity_metadata(data: list, cursor):
+    """
+    Insert root entities metadata into the database
+    :param data:[
+                    qid VARCHAR PRIMARY KEY,
+                    wikidata_label VARCHAR,
+                    wikidata_desc TEXT,
+                    wikipedia_id INTEGER,
+                    wikipedia_title VARCHAR,
+                    category VARCHAR,
+                    user_click_counter LONG INTEGER,
+                    gender VARCHAR,
+                    summaries_counter INTEGER,
+                    degree INTEGER
+            ]
+    :param cursor:
+    :return:
+    """
+    cursor.execute("INSERT INTO root_entities(qid, wikidata_label, wikidata_desc, wikipedia_id, wikipedia_title, "
+                   "category, user_click_counter, gender, summaries_counter, degree"
+                   ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", data)
+
+
+@manage_sqlite_connection
+def insert_entities_metadata(entity_ids: list[str], callback: callable, cursor):
+    for entities in batched(entity_ids, 1000):
+        data = fetch_entities_metadata(list(entities))
+        cursor.executemany("INSERT INTO entities(qid, wikidata_label, wikidata_desc, wikipedia_id, wikipedia_title "
+                           ") VALUES (?, ?, ?, ?, ?)", data)
+        callback(data)
+
+
+@manage_sqlite_connection
+def insert_predicates_metadata(predicate_ids: list[str], callback: callable, cursor):
+    for predicates in batched(predicate_ids, 1000):
+        data = fetch_predicates_metadata(list(predicates))
+        cursor.executemany("INSERT INTO predicates(property_id, property_label, description"
+                           ") VALUES (?, ?, ?)", data)
+        callback(data)
+
+
+@lru_cache
+@manage_sqlite_connection
+def load_degree_distribution(cursor) -> dict[str, int]:
+    cursor.execute("SELECT qid, degree FROM root_entities")
+    return {qid: degree for qid, degree in cursor.fetchall()}
