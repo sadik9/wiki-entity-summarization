@@ -10,3 +10,4 @@ mwparserfromhell
 scikit-learn
 more_itertools
 rdflib
+python-dotenv

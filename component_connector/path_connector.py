@@ -1,8 +1,9 @@
 import itertools
 
 import networkx as nx
-from commons.storage import fetch_shortest_pairs_between_components_cypher, fetch_shortest_path, \
-    remove_component_labels, fetch_shortest_paths, change_component_label_with, label_candidates
+
+from commons.neo4j_storage import label_candidates, fetch_shortest_path, change_component_label_with, \
+    fetch_shortest_pairs_between_components_cypher
 
 
 def _mark_candidates_sorted_by_largest_group(G: nx.MultiDiGraph):
