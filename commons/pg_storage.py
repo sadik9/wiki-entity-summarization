@@ -1,11 +1,8 @@
 from __future__ import annotations
 
-import logging
-import os
+
 import re
-import sqlite3
 from functools import lru_cache
-from pathlib import Path
 from functools import wraps
 
 from more_itertools import batched
@@ -32,9 +29,9 @@ def manage_pg_cursor(f):
     if not postgresql_pool:
         postgresql_pool = psycopg2.pool.ThreadedConnectionPool(
             1, 50,
-            user=config.db_user(), password=config.db_password(),
-            host=config.db_host(), port=config.db_port(),
-            database=config.db_name()
+            user=config.db_user, password=config.db_password,
+            host=config.db_host, port=config.db_port,
+            database=config.db_name
         )
         atexit.register(close_postgresql_pool)
 

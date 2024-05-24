@@ -1,4 +1,4 @@
-from commons.storage import fetch_wiki_mapping
+from commons.pg_storage import fetch_wiki_mapping
 
 
 class WikiMapping:

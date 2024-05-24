@@ -90,7 +90,13 @@ class Config(metaclass=SingletonMeta):
             'name': 'neo4j_host',
             'default': 'localhost',
             'help': 'Neo4j host'
-        }
+        },
+        'neo4j_port': {
+            'name': 'neo4j_port',
+            'default': 7687,
+            'type': int,
+            'help': 'Neo4j port'
+        },
     }
 
     def __init__(self):
@@ -148,6 +154,10 @@ class Config(metaclass=SingletonMeta):
         return self.args.db_port
 
     @property
+    def neo4j_port(self):
+        return self.args.neo4j_port
+
+    @property
     def neo4j_user(self):
         return self.args.neo4j_user
 
@@ -160,7 +170,7 @@ class Config(metaclass=SingletonMeta):
         return self.args.neo4j_host
 
     def neo4j_uri(self):
-        return f"bolt://{self.neo4j_host}:{self.db_port}"
+        return f"bolt://{self.neo4j_host}:{self.neo4j_port}"
 
     def neo4j_auth(self):
         return self.neo4j_user, self.neo4j_password

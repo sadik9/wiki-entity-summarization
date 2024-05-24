@@ -39,13 +39,15 @@ def build_summary_graph_for_node(seed_node: str) -> tuple[list, WikiEntity | Non
     """
     Build summaries for a single seed node.
     :param seed_node: wikidata_id of the seed node
-    :param category: category of the seed node
     :return: list of summaries for the seed node
     """
     summaries = []
     try:
         root_entity = WikiEntity(WikiMapping(wikidata_id=seed_node))
         summaries = root_entity.get_summaries()
+        for summary in summaries:
+            if summary[0] == summary[2]:
+                logging.warning(f"Self loop detected: {summary}")
         return [(summary[0], summary[2], summary[1], seed_node) for summary in summaries if
                 summary[0] != summary[2]], root_entity
     except Exception as e:
@@ -57,8 +59,10 @@ def build_summary_graph(seed_nodes: list[tuple[str, str, str, int]], name: str, 
     nx.MultiDiGraph, list]:
     """
     Build the summary graph using seed nodes.
+    :param hashcode:
+    :param name:
     :param seed_nodes: list of seed nodes based on wikidata_id
-    :param db_path: path of the SQLite database
+
     :return: nx.MultiDiGraph containing seed nodes as root and the summary edges containing summary_for attribute
     Node info:
     'Q43416', data = {
@@ -152,6 +156,8 @@ def expand_summary_graph(seed_nodes: list[str], summary_graph: nx.MultiDiGraph, 
                          name: str) -> nx.MultiDiGraph:
     """
     Expand the summary graph using random walks based on seed nodes.
+    :param name:
+    :param hashcode:
     :param seed_nodes: list of seed nodes based on wikidata_id
     :param summary_graph: the existing summary graph
     :return: nx.MultiDiGraph expanded graph using random walk based on the seed nodes
@@ -330,7 +336,7 @@ def main(seed_nodes_path, name):
 
 if __name__ == '__main__':
     os.makedirs(OUTPUT_PATH, exist_ok=True)
-    main('./data/seed_nodes/1/1-test.csv', '1_test')
+    main('./data/seed_nodes/1/1.csv', '1')
     # main('./data/seed_nodes/1/1-val.csv', '1_val')
     # main('./data/seed_nodes/1/1-train.csv', '1_train')
     # main('./data/seed_nodes/1/1.csv', '1')

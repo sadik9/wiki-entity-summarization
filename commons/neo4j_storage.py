@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import re
 from functools import lru_cache
 from functools import wraps
 
@@ -23,6 +22,8 @@ def close_neo4j_driver():
         neo4j_driver.close()
 
 
+atexit.register(close_neo4j_driver)
+
 # Thread-local storage for session management
 thread_local = local()
 
@@ -42,14 +43,13 @@ def close_neo4j_session():
 def manage_neo4j_session(f):
     global neo4j_driver
     if not neo4j_driver:
-        GraphDatabase.driver(
+        neo4j_driver = GraphDatabase.driver(
             config.neo4j_uri(),
             auth=config.neo4j_auth(),
             max_connection_lifetime=30 * 60,  # 30 minutes
             max_connection_pool_size=50,  # Maximum number of connections in the pool
             connection_acquisition_timeout=5 * 60  # 2 minutes
         )
-        atexit.register(close_neo4j_driver)
 
     @wraps(f)
     def wrapped(*args, **kwargs):
@@ -62,10 +62,6 @@ def manage_neo4j_session(f):
 
     return wrapped
 
-
-# TODO create indexes if not exists
-# CREATE INDEX summary_summary_for_index FOR ()-[r:SUMMARY]->() ON (r.summary_for);
-# CREATE INDEX wiki_entity_entityName_index FOR (n:WikiEntity) ON (n.entityName);
 
 @lru_cache(maxsize=1024)
 @manage_neo4j_session
@@ -324,3 +320,27 @@ def fetch_random_walk_paths(starting_node: str, walk_length: int = 3, limit: int
                 path.add((edge['s'], edge['p'], edge['t']))
             paths.append(path)
     return paths
+
+
+"""
+Ellen Johnson Sirleaf - member of -> The Links | The Links - instance of -> nonprofit organization | 
+Ellen Johnson Sirleaf - employer -> Citibank | Citibank - instance of -> bank | 
+Vittorio Cerotto - instance of -> human | Ellen Johnson Sirleaf - instance of -> human | 
+Úna Brennan - significant event -> marriage | Ellen Johnson Sirleaf - significant event -> marriage | 
+Jon Kher Kaw - employer -> World Bank | Ellen Johnson Sirleaf - employer -> World Bank | 
+John Ribot - languages spoken, written or signed -> English | Ellen Johnson Sirleaf - native language -> English | 
+Citibank Korea - parent organization -> Citibank | Ellen Johnson Sirleaf - employer -> Citibank | 
+Ellen Johnson Sirleaf - award received -> Grand Cross of the National Order of Benin | Joseph Gnonlonfoun - award received -> Grand Cross of the National Order of Benin | 
+Alexandre Tombini - participant in -> World Economic Forum Annual Meeting 2014 | Ellen Johnson Sirleaf - participant in -> World Economic Forum Annual Meeting 2014 | 
+Ellen Johnson Sirleaf - religion or worldview -> Methodism | Dave Heineman - religion or worldview -> Methodism | 
+Tracy Peck - award received -> honorary doctor of Rutgers University | Ellen Johnson Sirleaf - award received -> honorary doctor of Rutgers University | 
+2011 Liberian presidential election - candidate -> Ellen Johnson Sirleaf | 
+William Kelynack - religion or worldview -> Methodism | Ellen Johnson Sirleaf - religion or worldview -> Methodism | 
+Ellen Johnson Sirleaf - occupation -> politician | Tongai Mnangagwa - occupation -> politician | 
+Ellen Johnson Sirleaf - country of citizenship -> Liberia | Southern Owl - country of registry -> Liberia | 
+Ellen Johnson Sirleaf - occupation -> writer | Nina Vidrovitch - occupation -> writer | 
+Malek Sukkar - occupation -> international forum participant | Ellen Johnson Sirleaf - occupation -> international forum participant | 
+HSBC Armenia - parent organization -> HSBC | Ellen Johnson Sirleaf - employer -> HSBC | 
+Ellen Johnson Sirleaf - significant event -> marriage | George Washington Lambert - significant event -> marriage | 
+Joanne M. Duren - educated at -> Madison Business College | Ellen Johnson Sirleaf - educated at -> Madison Business College |
+"""

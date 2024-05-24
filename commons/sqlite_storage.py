@@ -7,13 +7,7 @@ from functools import wraps
 
 from more_itertools import batched
 
-import datetime as dt
-import atexit
-
 from commons.pg_storage import fetch_entities_metadata, fetch_predicates_metadata
-from graph_generator.config import Config
-
-config = Config()
 
 
 def sqlite_connection(database_path):

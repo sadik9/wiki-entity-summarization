@@ -1,13 +1,13 @@
+from commons.neo4j_storage import fetch_summaries, fetch_first_neighbors
+from commons.pg_storage import fetch_wiki_mapping, fetch_predicate_metadata, fetch_wikidata_metadata
 from commons.wiki_mapping import WikiMapping
-from commons.storage import fetch_wiki_mapping, fetch_predicate_metadata, fetch_first_neighbors, \
-    fetch_wikidata_metadata, fetch_summaries
 
 
 class WikiEntity:
     def __init__(self, wiki_mapping: WikiMapping):
-        '''
+        """
         :param wiki_mapping
-        '''
+        """
 
         self.wikipedia_page_title = wiki_mapping.wikipedia_page_title
         self.wikipedia_id = wiki_mapping.wikipedia_id
@@ -45,32 +45,6 @@ class WikiEntity:
                 'to_wikipedia_title': to_wikipedia_title,
             }
             results.append(result)
-        return results
-
-    # def get_abstract(self):
-    #     if self._abstract:
-    #         return self._abstract
-    #     self._abstract = extract_cleaned_abstract(self.wikipedia_page_title)
-    #     return self._summaries
-
-    def get_in_edges(self):
-        pass
-
-    def get_out_edges(self):
-        pass
-
-    def get_first_hop(self):
-        return fetch_first_neighbors(self.wikidata_id)
-
-    def get_detailed_first_hop(self):
-        neighbors = fetch_first_neighbors(self.wikidata_id)
-        results = []
-        for s, p, o in neighbors:
-            results.append({
-                'from': self.get_wikidata_label() if s == self.wikidata_id else fetch_wikidata_metadata(s)[0],
-                'predicate': f"{fetch_predicate_metadata(p)[0]}({p})",
-                'to': self.get_wikidata_label() if o == self.wikidata_id else fetch_wikidata_metadata(o)[0],
-            })
         return results
 
     def get_wikidata_label(self):
