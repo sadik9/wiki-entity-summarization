@@ -129,7 +129,6 @@ Metadata info including labels, descriptions, titles, and predicates.
 | wikidata_label       | Wikidata label info (nullable)                    |
 | wikidata_desc        | Wikidata description info (nullable)              |
 | category             | Root category                                     |
-| user_clicked_counter | Number of times the entity was visited by clients |
 | summaries_counter    | Number of summaries for the entity                |
 | degree               | Degree of the node in Wikidata original graph     |
 
