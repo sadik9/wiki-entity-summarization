@@ -39,6 +39,13 @@ class Config(metaclass=SingletonMeta):
             'type': int,
             'help': "Maximum number of random walks per seed node"
         },
+        'bridges_number': {
+            'name': 'bridges_number',
+            'default': 5,
+            'type': int,
+            'help': "number of connecting path bridges between components"
+        },
+
         'max_threads': {
             'name': 'max_threads',
             'default': min(8, os.cpu_count() or 1),
@@ -123,6 +130,10 @@ class Config(metaclass=SingletonMeta):
     @property
     def max_random_walk_number(self):
         return self.args.max_random_walk_number
+
+    @property
+    def bridges_number(self):
+        return self.args.bridges_number
 
     @property
     def max_threads(self):

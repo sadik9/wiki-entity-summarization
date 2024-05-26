@@ -32,7 +32,7 @@ def manage_sqlite_connection(func):
 
 
 @manage_sqlite_connection
-def create_metadata_tables(cursor):
+def create_metadata_tables(cursor) -> None:
     cursor.execute(
         """CREATE TABLE IF NOT EXISTS root_entities(
                 qid VARCHAR PRIMARY KEY, 
@@ -41,10 +41,8 @@ def create_metadata_tables(cursor):
                 wikipedia_id INTEGER, 
                 wikipedia_title VARCHAR,
                 category VARCHAR,
-                user_click_counter LONG INTEGER,
-                gender VARCHAR,
                 summaries_counter INTEGER,
-                degree INTEGER
+                degree_counter INTEGER
         )"""
     )
     cursor.execute(
@@ -68,7 +66,7 @@ def create_metadata_tables(cursor):
 
 
 @manage_sqlite_connection
-def insert_root_entity_metadata(data: list, cursor):
+def insert_root_entity_metadata(data: list, cursor) -> None:
     """
     Insert root entities metadata into the database
     :param data:[
@@ -78,21 +76,19 @@ def insert_root_entity_metadata(data: list, cursor):
                     wikipedia_id INTEGER,
                     wikipedia_title VARCHAR,
                     category VARCHAR,
-                    user_click_counter LONG INTEGER,
-                    gender VARCHAR,
                     summaries_counter INTEGER,
-                    degree INTEGER
+                    degree_counter INTEGER
             ]
     :param cursor:
     :return:
     """
     cursor.execute("INSERT INTO root_entities(qid, wikidata_label, wikidata_desc, wikipedia_id, wikipedia_title, "
-                   "category, user_click_counter, gender, summaries_counter, degree"
-                   ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", data)
+                   "category, summaries_counter, degree_counter"
+                   ") VALUES (?, ?, ?, ?, ?, ?, ?, ?)", data)
 
 
 @manage_sqlite_connection
-def insert_entities_metadata(entity_ids: list[str], callback: callable, cursor):
+def insert_entities_metadata(entity_ids: list[str], callback: callable, cursor) -> None:
     for entities in batched(entity_ids, 1000):
         data = fetch_entities_metadata(list(entities))
         cursor.executemany("INSERT INTO entities(qid, wikidata_label, wikidata_desc, wikipedia_id, wikipedia_title "
@@ -101,7 +97,7 @@ def insert_entities_metadata(entity_ids: list[str], callback: callable, cursor):
 
 
 @manage_sqlite_connection
-def insert_predicates_metadata(predicate_ids: list[str], callback: callable, cursor):
+def insert_predicates_metadata(predicate_ids: list[str], callback: callable, cursor) -> None:
     for predicates in batched(predicate_ids, 1000):
         data = fetch_predicates_metadata(list(predicates))
         cursor.executemany("INSERT INTO predicates(property_id, property_label, description"
@@ -112,5 +108,5 @@ def insert_predicates_metadata(predicate_ids: list[str], callback: callable, cur
 @lru_cache
 @manage_sqlite_connection
 def load_degree_distribution(cursor) -> dict[str, int]:
-    cursor.execute("SELECT qid, degree FROM root_entities")
+    cursor.execute("SELECT qid, degree_counter FROM root_entities")
     return {qid: degree for qid, degree in cursor.fetchall()}
