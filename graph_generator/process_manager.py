@@ -62,7 +62,7 @@ class ProcessManager:
                     wiki_entity.get_wikidata_description(),
                     wiki_entity.wikipedia_id,
                     wiki_entity.wikipedia_page_title,
-                    self.summary_graph.nodes[node].get('is_root', False),
+                    self.summary_graph.nodes[node].get('category', None),
                     summaries[node],
                     degree
                 ), database_path=self.metadata_db_path)
