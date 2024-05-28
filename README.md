@@ -6,6 +6,9 @@ project to construct a graph based on a given set of nodes with their summaries 
 maintain the structure of the Wikidata knowledge graph by performing random walk sampling with a depth of two, starting
 from seed nodes. It then checks if the expanded graph is a single weakly connected component. If not, it finds K paths
 to connect the components. The end result is a heterogeneous graph with nodes and edges of different types.
+<br/>
+<br/>
+![A single root entity with its summary edges and other expanded edges by random walk](/Wiki-es-example.drawio.svg)
 
 ## Process Overview
 
@@ -100,6 +103,7 @@ These datasets contain different sets of seed nodes, categorized by various huma
 **Keep in mind that by providing a new set of seed nodes, you can generate the output for your own dataset.**
 
 ### Dataset Parameters
+
 | Parameter                | Value |
 |--------------------------|-------|
 | Min valid summary edges  | 5     |
@@ -107,7 +111,6 @@ These datasets contain different sets of seed nodes, categorized by various huma
 | Min random walk number   | 150   |
 | Max random walk number   | 850   |
 | Bridges number           | 5     |
-
 
 ## Graph structure
 

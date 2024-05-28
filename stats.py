@@ -81,6 +81,6 @@ def generate_output(directory):
     return output
 
 if __name__ == "__main__":
-    directory = './output'
+    directory = './data/output'
     output = generate_output(directory)
     print(output)
