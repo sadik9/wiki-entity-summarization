@@ -25,7 +25,7 @@ class Config(metaclass=SingletonMeta):
             'name': 'random_walk_depth_len',
             'default': 3,
             'type': int,
-            'help': "Depth length of random walks"
+            'help': "Depth length of random walks (number of nodes in each ramdom walk)"
         },
         'min_random_walk_number': {
             'name': 'min_random_walk_number',

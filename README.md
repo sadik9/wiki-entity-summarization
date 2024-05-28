@@ -99,6 +99,16 @@ These datasets contain different sets of seed nodes, categorized by various huma
 
 **Keep in mind that by providing a new set of seed nodes, you can generate the output for your own dataset.**
 
+### Dataset Parameters
+| Parameter                | Value |
+|--------------------------|-------|
+| Min valid summary edges  | 5     |
+| Random walk depth length | 3     |
+| Min random walk number   | 150   |
+| Max random walk number   | 850   |
+| Bridges number           | 5     |
+
+
 ## Graph structure
 
 In the following you can see a sample of the graph format:
@@ -109,8 +119,8 @@ import networkx as nx
 
 with open('2.pkl', 'rb') as f:
     G: nx.MultiDiGraph = pickle.load(f)
-
-print(next(iter(G.nodes(data=True))))
+node_iter = iter(G.nodes(data=True))
+print(next(node_iter))
 """
 ('Q43416', data = {
     'is_root': True,
@@ -122,7 +132,7 @@ print(next(iter(G.nodes(data=True))))
 })
 """
 
-print(next(iter(G.nodes(data=True))))
+print(next(node_iter))
 """
 ('Q3820', data = {
     'wikidata_label': 'Beirut',
@@ -132,7 +142,7 @@ print(next(iter(G.nodes(data=True))))
 })
 """
 
-print(next(iter(G.nodes(data=True))))
+print(next(node_iter))
 """
 ('Q639669', data = {
     'wikidata_label': 'musician',
@@ -141,8 +151,8 @@ print(next(iter(G.nodes(data=True))))
     'wikipedia_id': 38284
 })
 """
-
-print(next(iter(G.edges(data=True))))
+edge_iter = iter(G.edges(data=True))
+print(next(edge_iter))
 """
 ('Q43416', 'Q3820', data = {
     'predicate': 'P19',
@@ -152,7 +162,7 @@ print(next(iter(G.edges(data=True))))
  })  
 """
 
-print(next(iter(G.edges(data=True))))
+print(next(edge_iter))
 """
 ('Q43416', 'Q639669', data = {
     'predicate': 'P106',
@@ -222,7 +232,7 @@ python3 main.py [-h] [--min_valid_summary_edges MIN_VALID_SUMMARY_EDGES]
                 [--neo4j_password NEO4J_PASSWORD] [--neo4j_host NEO4J_HOST] [--neo4j_port NEO4J_PORT]
                 -h, --help            show this help message and exit
                 --min_valid_summary_edges  Minimum number of valid summaries for a seed ndoe
-                --random_walk_depth_len Depth length of random walks
+                --random_walk_depth_len Depth length of random walks (number of nodes in each ramdom walk)
                 --min_random_walk_number Minimum number of random walks per seed node
                 --max_random_walk_number Maximum number of random walks per seed node
                 --bridges_number number of connecting path bridges between components

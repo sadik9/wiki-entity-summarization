@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import hashlib
 import logging
 import os
@@ -21,19 +23,19 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s:%(mess
 class ProcessManager:
     def __init__(self, name: str, seed_nodes: list, categories: list[str] = None):
         self.hashcode = None
-        self.metadata_db_path = None
-        self.summary_graph_path = None
-        self.summary_graph = None
-        self.expanded_graph_path = None
-        self.expanded_graph = None
-        self.es_graph_path = None
-        self.es_graph = None
-        self.final_graph_path = None
-        self.final_graph = None
-        self.graphml_path = None
-        self.seed_nodes = seed_nodes
-        self.name = name
-        self.categories = categories
+        self.metadata_db_path: str = ""
+        self.summary_graph_path: str = ""
+        self.summary_graph: nx.MultiDiGraph | None = None
+        self.expanded_graph_path: str = ""
+        self.expanded_graph: nx.MultiDiGraph | None = None
+        self.es_graph_path: str = ""
+        self.es_graph: nx.MultiDiGraph | None = None
+        self.final_graph_path: str = ""
+        self.final_graph: nx.MultiDiGraph | None = None
+        self.graphml_path: str = ""
+        self.seed_nodes: list[str] = seed_nodes
+        self.categories: list[str] = categories
+        self.name: str = name
         self.config = Config()
         self._initialize()
 
@@ -132,12 +134,15 @@ class ProcessManager:
         component node and load the info in Neo4j original graph. As we already know, the original graph is a single
         weakly connected component graph, so there is a path between any two nodes. We will use this information to
         connect the components in the expanded graph. Starting from the smaller component we first try to find K bridges
-        connecting the smaller component to the others by an immediate connecting edge. If we can't find K bridges we
-        continue to the next smaller component and try to find K bridges. When the first iteration is done we will check
-        for connecting paths with an intermediate node(shortest path of length 2) and try to connect the components.
-        This process increases the paths length until we connect all the components. We acknowledge that this process
-        has repetition steps, but because the running time of a shorter shortest paths is much faster than the longer
-        one and the possibility of finding a bridge with the shorter path is higher, we accepted this trade-off.
+        connecting the smaller component to the largest component by an immediate connecting edge. If we can't find
+        K bridges we continue to the next smaller component and try to find K bridges between that component and the
+        largest one. When the first iteration is done we will recheck for immediate connecting edge between the smallest
+        and the new largest component. If still there is no connecting edge we continue by finding paths with
+        an intermediate node(shortest path of length 2 edges) and try to connect the components.
+        This process repeats the mentioned steps and increases the paths length if it is required until all the
+        components are connected. We acknowledge that this process has repetition steps, but because the running time
+        of a shorter shortest paths is much faster than the longer one and the possibility of finding a bridge with
+        the shorter path is higher in Wikidata knowledge graph, we accepted this trade-off.
         :return: nx.MultiDiGraph
         """
         if not self.es_graph:

@@ -1,12 +1,12 @@
 from __future__ import annotations
 
+import time
 from functools import lru_cache
 from functools import wraps
 
 from more_itertools import batched
 
 from neo4j import GraphDatabase, Driver, Session
-import datetime as dt
 import atexit
 
 from threading import local
@@ -153,7 +153,7 @@ def add_summary_edge(root_wikidata_id, from_entity, predicate, to_entity, sessio
 
 @manage_neo4j_session
 def label_candidates(candidates, session) -> list[str]:
-    label_base_name = f"Candidates_{dt.datetime.now().timestamp()}_"
+    label_base_name = f"Candidates_{ int(time.time())}_"
     component_labels = []
     for i, candidate in enumerate(candidates):
         candidate_label = f"{label_base_name}{i + 1}"
@@ -166,46 +166,45 @@ def label_candidates(candidates, session) -> list[str]:
                 SET n:{candidate_label}""",
                 node_names=batch_nodes
             )
-        session.run(f"CREATE INDEX FOR (n:{candidate_label}) ON (n.entityName)")
+        session.run(f"CREATE INDEX {candidate_label}_index FOR (n:{candidate_label}) ON (n.entityName)")
     return component_labels
 
 
 @manage_neo4j_session
 def change_component_label_with(from_label, to_label, session):
     session.run(f"""
-    MATCH(m:$from_label)
-    SET m:$to_label
-    REMOVE m:$from_label
-    """, from_label=from_label, to_label=to_label)
-    session.run(f"DROP INDEX FOR (n:{from_label}) ON (n.entityName)")
+    MATCH (m:{from_label})
+    SET m:{to_label}
+    """)
+    session.run(f"DROP INDEX {from_label}_index")
 
 
 @manage_neo4j_session
 def remove_component_labels(component_labels, session):
     for component_label in component_labels:
         session.run(f"""
-        MATCH(m:$component_label)
-        REMOVE m:$component_label
+        MATCH(m:{component_label})
+        REMOVE m:{component_label}
         """, component_label=component_label)
-        session.run(f"DROP INDEX FOR (n:{component_label}) ON (n.entityName)")
+        session.run(f"DROP INDEX {component_label}_index")
 
 
 @manage_neo4j_session
-def fetch_shortest_pairs_between_components_cypher(component_label_a, component_label_b, max_depth=1, k=10,
-                                                   session=None) -> list[tuple[str, str]]:
+def fetch_shortest_pairs_between_components(component_label_a, component_label_b, max_depth=1, k=10,
+                                            session=None) -> list[tuple[str, str]]:
     k = min(k, min(len(component_label_a), len(component_label_b)))
     top_pairs = []
     results = session.run(
         f"""
-            (a:$component_label_a), (b:$componentBLabel), path = shortestPath((a)-[*..$maxDepth]-(b))
+            MATCH (a:{component_label_a}), (b:{component_label_b}), path = shortestPath((a)-[*..{max_depth}]-(b))
             WHERE a <> b
             RETURN a.entityName AS a, b.entityName AS b, length(path) AS hops
             ORDER BY hops ASC
             LIMIT $k
-        """, componentALabel=component_label_a, componentBLabel=component_label_b, k=k, maxDepth=max_depth
+        """, k=k
     )
     for record in results:
-        if record['path']:
+        if record:
             top_pairs.append((record['a'], record['b']))
     return top_pairs
 
@@ -320,27 +319,3 @@ def fetch_random_walk_paths(starting_node: str, walk_length: int = 3, limit: int
                 path.add((edge['s'], edge['p'], edge['t']))
             paths.append(path)
     return paths
-
-
-"""
-Ellen Johnson Sirleaf - member of -> The Links | The Links - instance of -> nonprofit organization | 
-Ellen Johnson Sirleaf - employer -> Citibank | Citibank - instance of -> bank | 
-Vittorio Cerotto - instance of -> human | Ellen Johnson Sirleaf - instance of -> human | 
-Úna Brennan - significant event -> marriage | Ellen Johnson Sirleaf - significant event -> marriage | 
-Jon Kher Kaw - employer -> World Bank | Ellen Johnson Sirleaf - employer -> World Bank | 
-John Ribot - languages spoken, written or signed -> English | Ellen Johnson Sirleaf - native language -> English | 
-Citibank Korea - parent organization -> Citibank | Ellen Johnson Sirleaf - employer -> Citibank | 
-Ellen Johnson Sirleaf - award received -> Grand Cross of the National Order of Benin | Joseph Gnonlonfoun - award received -> Grand Cross of the National Order of Benin | 
-Alexandre Tombini - participant in -> World Economic Forum Annual Meeting 2014 | Ellen Johnson Sirleaf - participant in -> World Economic Forum Annual Meeting 2014 | 
-Ellen Johnson Sirleaf - religion or worldview -> Methodism | Dave Heineman - religion or worldview -> Methodism | 
-Tracy Peck - award received -> honorary doctor of Rutgers University | Ellen Johnson Sirleaf - award received -> honorary doctor of Rutgers University | 
-2011 Liberian presidential election - candidate -> Ellen Johnson Sirleaf | 
-William Kelynack - religion or worldview -> Methodism | Ellen Johnson Sirleaf - religion or worldview -> Methodism | 
-Ellen Johnson Sirleaf - occupation -> politician | Tongai Mnangagwa - occupation -> politician | 
-Ellen Johnson Sirleaf - country of citizenship -> Liberia | Southern Owl - country of registry -> Liberia | 
-Ellen Johnson Sirleaf - occupation -> writer | Nina Vidrovitch - occupation -> writer | 
-Malek Sukkar - occupation -> international forum participant | Ellen Johnson Sirleaf - occupation -> international forum participant | 
-HSBC Armenia - parent organization -> HSBC | Ellen Johnson Sirleaf - employer -> HSBC | 
-Ellen Johnson Sirleaf - significant event -> marriage | George Washington Lambert - significant event -> marriage | 
-Joanne M. Duren - educated at -> Madison Business College | Ellen Johnson Sirleaf - educated at -> Madison Business College |
-"""
