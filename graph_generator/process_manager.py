@@ -17,8 +17,7 @@ from graph_generator.graph_expander import GraphExpander
 from graph_generator.single_component_builder import SingleComponentBuilder
 from graph_generator.config import Config
 
-logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s:%(message)s')
-
+logger = logging.getLogger(__name__)
 
 class ProcessManager:
     def __init__(self, name: str, seed_nodes: list, min_random_walk_number=50, max_random_walk_number=300,
@@ -99,7 +98,7 @@ class ProcessManager:
             self._update_seed_nodes_additional_info()
             with open(self.summary_graph_path, "wb") as f:
                 pickle.dump(self.summary_graph, f)
-                logging.info(f"Summary graph saved at {self.summary_graph_path}")
+                logger.info(f"Summary graph saved at {self.summary_graph_path}")
 
         return self.summary_graph
 
@@ -127,7 +126,7 @@ class ProcessManager:
             )
             with open(self.expanded_graph_path, "wb") as f:
                 pickle.dump(self.expanded_graph, f)
-                logging.info(f"Expanded graph saved at {self.expanded_graph_path}")
+                logger.info(f"Expanded graph saved at {self.expanded_graph_path}")
         return self.expanded_graph
 
     def load_es_graph(self) -> nx.MultiDiGraph:
@@ -158,7 +157,7 @@ class ProcessManager:
             )
             with open(self.es_graph_path, "wb") as f:
                 pickle.dump(self.es_graph, f)
-                logging.info(f"Entity summarization graph saved at {self.es_graph_path}")
+                logger.info(f"Entity summarization graph saved at {self.es_graph_path}")
         return self.es_graph
 
     def load_final_graph(self) -> nx.MultiDiGraph:
@@ -210,11 +209,11 @@ class ProcessManager:
             )
             with open(self.final_graph_path, "wb") as f:
                 pickle.dump(self.final_graph, f)
-                logging.info(f"Finalized graph saved at {self.final_graph_path}")
+                logger.info(f"Finalized graph saved at {self.final_graph_path}")
         return self.final_graph
 
     def _initialize(self):
-        logging.info(f"Initializing process for {self.name}...")
+        logger.info(f"Initializing process for {self.name}...")
         self.hashcode = hashlib.sha256(''.join([seed_node for seed_node in self.seed_nodes]).encode()).hexdigest()
         os.makedirs(f"{self.config.output_path}/{self.name}/", exist_ok=True)
         base_path = f"{self.config.output_path}/{self.name}/"
@@ -235,8 +234,8 @@ class ProcessManager:
     def _finalize(self):
         if not os.path.exists(self.graphml_path):
             nx.write_graphml(self.final_graph, self.graphml_path)
-            logging.info(f"GraphML file saved at {self.graphml_path}")
-        logging.info(f"Process completed successfully.")
+            logger.info(f"GraphML file saved at {self.graphml_path}")
+        logger.info(f"Process completed successfully.")
 
     def run_process(self) -> nx.MultiDiGraph:
         self.load_summary_graph()

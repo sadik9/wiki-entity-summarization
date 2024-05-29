@@ -1,13 +1,14 @@
 from __future__ import annotations
 
-import networkx as nx
 import logging
+
+import networkx as nx
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from threading import Lock
 from commons.wiki_entity import WikiEntity
 from commons.wiki_mapping import WikiMapping
-from commons.sqlite_storage import insert_root_entity_metadata
-from commons.neo4j_storage import fetch_node_degree
+
+logger = logging.getLogger(__name__)
 
 
 class SummaryGraphBuilder:
@@ -26,11 +27,11 @@ class SummaryGraphBuilder:
             summaries = root_entity.get_summaries()
             for summary in summaries:
                 if summary[0] == summary[2]:
-                    logging.warning(f"Self loop detected: {summary}")
+                    logger.warning(f"Self loop detected: {summary}")
             return [(summary[0], summary[2], summary[1], seed_node) for summary in summaries if
                     summary[0] != summary[2]], root_entity
         except Exception as e:
-            logging.error(f"Error processing node {seed_node}: {e}")
+            logger.error(f"Error processing node {seed_node}: {e}")
         return summaries, None
 
     def build_summary_graph(self) -> nx.MultiDiGraph:
@@ -46,11 +47,11 @@ class SummaryGraphBuilder:
                         continue
                     seed_node = self.seed_nodes[seed_node_index]
                     if len(summaries) < self.min_valid_summary_edges:
-                        logging.warning(
+                        logger.warning(
                             f"Seed[{seed_node}] with [{len(summaries)}] summaries is less than"
                             f" {self.min_valid_summary_edges} min allowed summaries. Ignoring...")
                         continue
-                    logging.info(
+                    logger.info(
                         f"Building summary graph for seed node[{seed_node}], number of summaries: {len(summaries)}")
                     with self.graph_lock:
                         for s, t, p, root in summaries:
@@ -59,5 +60,5 @@ class SummaryGraphBuilder:
                         if self.categories:
                             summary_graph.nodes[seed_node]['category'] = self.categories[seed_node_index]
                 except Exception as exc:
-                    logging.error(f"Node {seed_node} generated an exception: {exc}")
+                    logger.error(f"Node {seed_node} generated an exception: {exc}")
         return summary_graph

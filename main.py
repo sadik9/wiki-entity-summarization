@@ -1,7 +1,5 @@
 import logging
 
-import pandas as pd
-
 from graph_generator import ProcessManager
 from graph_generator.config import Config
 

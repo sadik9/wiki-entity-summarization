@@ -1,10 +1,11 @@
 import copy
-import json
-import os
+import logging
 
 import networkx as nx
 
 from commons.sqlite_storage import insert_predicates_metadata, insert_entities_metadata
+
+logger = logging.getLogger(__name__)
 
 
 class MetadataManager:

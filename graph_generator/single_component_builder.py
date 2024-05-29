@@ -1,5 +1,6 @@
 import copy
 import logging
+
 import networkx as nx
 
 from commons.neo4j_storage import (
@@ -9,6 +10,8 @@ from commons.neo4j_storage import (
     change_component_label_with,
     remove_component_labels, set_node_label
 )
+
+logger = logging.getLogger(__name__)
 
 
 class SingleComponentBuilder:
@@ -39,7 +42,7 @@ class SingleComponentBuilder:
                 connecting_edges_string += f"({start_node})-[:{predicate}]->({end_node})\n"
                 self.es_graph.add_edge(start_node, end_node, key=predicate, predicate=predicate)
                 set_node_label(start_node, target_component_label)
-        logging.info(
+        logger.info(
             f"Connecting components [{current_component_label}] and [{target_component_label}] with the following edges:"
             f"\n{connecting_edges_string}"
         )
@@ -54,7 +57,7 @@ class SingleComponentBuilder:
         weakly_connected_components = list(nx.weakly_connected_components(self.es_graph))
         sorted_components = sorted(weakly_connected_components, key=len, reverse=True)
         component_labels = label_candidates(sorted_components)
-        logging.info(f"Assigned labels to the components: [{component_labels}]")
+        logger.info(f"Assigned labels to the components: [{component_labels}]")
         try:
             largest_component_label = component_labels[0]
             previous_component_count = len(sorted_components)
@@ -65,7 +68,7 @@ class SingleComponentBuilder:
                 # Increase search depth if no new connections were made in the last iteration
                 if len(component_labels) == previous_component_count:
                     search_depth += 1
-                    logging.info(f"Connecting components with searching depth [{search_depth}]")
+                    logger.info(f"Connecting components with searching depth [{search_depth}]")
 
                 previous_component_count = len(component_labels)
 
@@ -74,16 +77,16 @@ class SingleComponentBuilder:
                     top_pairs = fetch_shortest_pairs_between_components(
                         label, largest_component_label, search_depth, self.bridge_count
                     )
-                    logging.info(f"Top pairs found between [{label}] and [{largest_component_label}]: {top_pairs}")
+                    logger.info(f"Top pairs found between [{label}] and [{largest_component_label}]: {top_pairs}")
                     if len(top_pairs) < self.bridge_count:
-                        logging.info(f"Ignoring found pairs for [{label}] as they are less than [{self.bridge_count}]")
+                        logger.info(f"Ignoring found pairs for [{label}] as they are less than [{self.bridge_count}]")
                         continue
 
                     self._add_paths_between_components(top_pairs, label, largest_component_label)
-                    logging.info(f"Removing component label [{label}]")
+                    logger.info(f"Removing component label [{label}]")
                     component_labels.remove(label)
         except Exception as e:
-            logging.error(f"Error occurred while connecting components: {e}")
+            logger.error(f"Error occurred while connecting components: {e}")
         finally:
             remove_component_labels(component_labels)
 
@@ -94,7 +97,7 @@ class SingleComponentBuilder:
         :return: The graph as a single connected component.
         """
         if nx.number_weakly_connected_components(self.es_graph) == 1:
-            logging.info("The graph is already connected.")
+            logger.info("The graph is already connected.")
             return self.es_graph
 
         self._connect_components()

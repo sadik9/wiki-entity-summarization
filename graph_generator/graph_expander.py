@@ -8,6 +8,7 @@ import numpy as np
 
 from commons.neo4j_storage import fetch_random_walk_paths, check_and_create_projection
 
+logger = logging.getLogger(__name__)
 
 class GraphExpander:
     def __init__(self, summary_graph: nx.MultiDiGraph, degree_distribution: dict[str, int], max_threads: int,
@@ -42,7 +43,7 @@ class GraphExpander:
             )
             return [(s, p, t) for walk in walks for s, p, t in walk]
         except Exception as e:
-            logging.error(f"Error processing random walk expansion for node {starting_node}: {e}")
+            logger.error(f"Error processing random walk expansion for node {starting_node}: {e}")
         return expanded_edges
 
     def expand_summary_graph(self) -> nx.MultiDiGraph:
@@ -60,12 +61,12 @@ class GraphExpander:
                 starting_node = future_to_node[future]
                 try:
                     expanded_edges = future.result()
-                    logging.info(f"Expanding graph with {len(expanded_edges)} edges for seed node[{starting_node}]")
+                    logger.info(f"Expanding graph with {len(expanded_edges)} edges for seed node[{starting_node}]")
                     with self.graph_lock:
                         for s, p, t in expanded_edges:
                             if not self.expanded_graph.has_edge(s, t, key=p):
                                 self.expanded_graph.add_edge(s, t, key=p, predicate=p)
                 except Exception as exc:
-                    logging.error(f"Error during expansion [{starting_node}]: {exc}")
+                    logger.error(f"Error during expansion [{starting_node}]: {exc}")
 
         return self.expanded_graph
