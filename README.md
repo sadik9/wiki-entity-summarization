@@ -104,13 +104,17 @@ These datasets contain different sets of seed nodes, categorized by various huma
 
 ### Dataset Parameters
 
-| Parameter                | Value |
-|--------------------------|-------|
-| Min valid summary edges  | 5     |
-| Random walk depth length | 3     |
-| Min random walk number   | 150   |
-| Max random walk number   | 850   |
-| Bridges number           | 5     |
+| Parameter                     | Value |
+|-------------------------------|-------|
+| Min valid summary edges       | 5     |
+| Random walk depth length      | 3     |
+| Min random walk number-small  | 100   |
+| Min random walk number-medium | 150   |
+| Min random walk number-large  | 300   |
+| Max random walk number-small  | 300   |
+| Max random walk number-medium | 600   |
+| Max random walk number-large  | 1800  |
+| Bridges number                | 5     |
 
 ## Graph structure
 
@@ -221,23 +225,34 @@ Metadata info including labels, descriptions, titles, and predicates.
 
 ## Installation
 
-To get started with this project, clone the repository and install the necessary dependencies using Poetry.
+To get started with this project, first fork this project, then clone your repository and install the necessary
+dependencies using Poetry.
 
 ```bash
 git clone https://github.com/yourusername/wiki-entity-summarization.git
 cd wiki-entity-summarization
+curl -sSL https://install.python-poetry.org | python3 -
+poetry config virtualenvs.in-project true
 poetry install
+poetry shell
 python3 main.py [-h] [--min_valid_summary_edges MIN_VALID_SUMMARY_EDGES] 
-                [--random_walk_depth_len RANDOM_WALK_DEPTH_LEN] [--min_random_walk_number MIN_RANDOM_WALK_NUMBER] 
-                [--max_random_walk_number MAX_RANDOM_WALK_NUMBER] [--bridges_number BRIDGES_NUMBER] 
+                [--random_walk_depth_len RANDOM_WALK_DEPTH_LEN] [--bridges_number BRIDGES_NUMBER] 
                 [--max_threads MAX_THREADS] [--output_path OUTPUT_PATH] [--db_name DB_NAME] [--db_user DB_USER] 
                 [--db_password DB_PASSWORD] [--db_host DB_HOST] [--db_port DB_PORT] [--neo4j_user NEO4J_USER] 
                 [--neo4j_password NEO4J_PASSWORD] [--neo4j_host NEO4J_HOST] [--neo4j_port NEO4J_PORT]
+                [dataset_name] [min_random_walk_number] [max_random_walk_number] [seed_node_ids] [categories]
+                
+        positional arguments:
+                dataset_name           The name of the dataset to process (required)
+                min_random_walk_number Minimum number of random walks for each seed node (required)
+                max_random_walk_number Maximum number of random walks for each seed node (required)
+                seed_node_ids          Seed node ids in comma separated format (required)
+                categories             Seed node categories in comma separated format (optional)
+                
+        options:
                 -h, --help            show this help message and exit
                 --min_valid_summary_edges  Minimum number of valid summaries for a seed ndoe
                 --random_walk_depth_len Depth length of random walks (number of nodes in each ramdom walk)
-                --min_random_walk_number Minimum number of random walks per seed node
-                --max_random_walk_number Maximum number of random walks per seed node
                 --bridges_number number of connecting path bridges between components
                 --max_threads Maximum number of threads
                 --output_path  Path to save output data
@@ -250,6 +265,7 @@ python3 main.py [-h] [--min_valid_summary_edges MIN_VALID_SUMMARY_EDGES]
                 --neo4j_password Neo4j password
                 --neo4j_host Neo4j host
                 --neo4j_port Neo4j port
+
 ```
 
 ## License

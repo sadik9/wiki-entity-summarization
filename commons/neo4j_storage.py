@@ -153,7 +153,7 @@ def add_summary_edge(root_wikidata_id, from_entity, predicate, to_entity, sessio
 
 @manage_neo4j_session
 def label_candidates(candidates, session) -> list[str]:
-    label_base_name = f"Candidates_{ int(time.time())}_"
+    label_base_name = f"Candidates_{int(time.time())}_"
     component_labels = []
     for i, candidate in enumerate(candidates):
         candidate_label = f"{label_base_name}{i + 1}"
@@ -173,17 +173,25 @@ def label_candidates(candidates, session) -> list[str]:
 @manage_neo4j_session
 def change_component_label_with(from_label, to_label, session):
     session.run(f"""
-    MATCH (m:{from_label})
+    MATCH (m:WikiEntity:{from_label})
     SET m:{to_label}
     """)
     session.run(f"DROP INDEX {from_label}_index")
 
 
 @manage_neo4j_session
+def set_node_label(entity_id, to_label, session):
+    session.run(f"""
+    MATCH (m:WikiEntity{{entityName: '{entity_id}'}})
+    SET m:{to_label}
+    """)
+
+
+@manage_neo4j_session
 def remove_component_labels(component_labels, session):
     for component_label in component_labels:
         session.run(f"""
-        MATCH(m:{component_label})
+        MATCH(m:WikiEntity:{component_label})
         REMOVE m:{component_label}
         """, component_label=component_label)
         session.run(f"DROP INDEX {component_label}_index")
@@ -196,8 +204,9 @@ def fetch_shortest_pairs_between_components(component_label_a, component_label_b
     top_pairs = []
     results = session.run(
         f"""
-            MATCH (a:{component_label_a}), (b:{component_label_b}), path = shortestPath((a)-[*..{max_depth}]-(b))
-            WHERE a <> b
+            MATCH (a:WikiEntity:{component_label_a}), (b:WikiEntity:{component_label_b}), 
+                    path = shortestPath((a)-[:HAS_TYPE*..{max_depth}]-(b))
+            WHERE a.entityName IS NOT NULL AND b.entityName IS NOT NULL
             RETURN a.entityName AS a, b.entityName AS b, length(path) AS hops
             ORDER BY hops ASC
             LIMIT $k

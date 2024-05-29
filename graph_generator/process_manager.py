@@ -21,7 +21,8 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s:%(mess
 
 
 class ProcessManager:
-    def __init__(self, name: str, seed_nodes: list, categories: list[str] = None):
+    def __init__(self, name: str, seed_nodes: list, min_random_walk_number=50, max_random_walk_number=300,
+                 categories: list[str] = None):
         self.hashcode = None
         self.metadata_db_path: str = ""
         self.summary_graph_path: str = ""
@@ -34,6 +35,8 @@ class ProcessManager:
         self.final_graph: nx.MultiDiGraph | None = None
         self.graphml_path: str = ""
         self.seed_nodes: list[str] = seed_nodes
+        self.min_random_walk_number: int = min_random_walk_number
+        self.max_random_walk_number: int = max_random_walk_number
         self.categories: list[str] = categories
         self.name: str = name
         self.config = Config()
@@ -117,8 +120,8 @@ class ProcessManager:
                     load_degree_distribution(database_path=self.metadata_db_path),
                     self.config.max_threads,
                     self.config.random_walk_depth_len,
-                    self.config.min_random_walk_number,
-                    self.config.max_random_walk_number
+                    self.min_random_walk_number,
+                    self.max_random_walk_number
                 )
                 .expand_summary_graph()
             )
@@ -133,10 +136,10 @@ class ProcessManager:
         if it is not already connected. This is called the entity summarization graph. First we assign a label to each
         component node and load the info in Neo4j original graph. As we already know, the original graph is a single
         weakly connected component graph, so there is a path between any two nodes. We will use this information to
-        connect the components in the expanded graph. Starting from the smaller component we first try to find K bridges
-        connecting the smaller component to the largest component by an immediate connecting edge. If we can't find
-        K bridges we continue to the next smaller component and try to find K bridges between that component and the
-        largest one. When the first iteration is done we will recheck for immediate connecting edge between the smallest
+        connect the components in the expanded graph. Starting from the larger component we first try to find K bridges
+        connecting the larger component to the largest component by an immediate connecting edge. If we can't find
+        K bridges we continue to the next larger component and try to find K bridges between that component and the
+        largest one. When the first iteration is done we will recheck for immediate connecting edge between the largest
         and the new largest component. If still there is no connecting edge we continue by finding paths with
         an intermediate node(shortest path of length 2 edges) and try to connect the components.
         This process repeats the mentioned steps and increases the paths length if it is required until all the

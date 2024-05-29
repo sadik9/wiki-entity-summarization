@@ -7,7 +7,7 @@ from commons.neo4j_storage import (
     fetch_shortest_pairs_between_components,
     fetch_shortest_path,
     change_component_label_with,
-    remove_component_labels
+    remove_component_labels, set_node_label
 )
 
 
@@ -38,6 +38,7 @@ class SingleComponentBuilder:
                     continue
                 connecting_edges_string += f"({start_node})-[:{predicate}]->({end_node})\n"
                 self.es_graph.add_edge(start_node, end_node, key=predicate, predicate=predicate)
+                set_node_label(start_node, target_component_label)
         logging.info(
             f"Connecting components [{current_component_label}] and [{target_component_label}] with the following edges:"
             f"\n{connecting_edges_string}"
@@ -64,6 +65,8 @@ class SingleComponentBuilder:
                 # Increase search depth if no new connections were made in the last iteration
                 if len(component_labels) == previous_component_count:
                     search_depth += 1
+                    logging.info(f"Connecting components with searching depth [{search_depth}]")
+
                 previous_component_count = len(component_labels)
 
                 # Attempt to connect components to the largest component with K bridge paths
@@ -71,8 +74,11 @@ class SingleComponentBuilder:
                     top_pairs = fetch_shortest_pairs_between_components(
                         label, largest_component_label, search_depth, self.bridge_count
                     )
+                    logging.info(f"Top pairs found between [{label}] and [{largest_component_label}]: {top_pairs}")
                     if len(top_pairs) < self.bridge_count:
+                        logging.info(f"Ignoring found pairs for [{label}] as they are less than [{self.bridge_count}]")
                         continue
+
                     self._add_paths_between_components(top_pairs, label, largest_component_label)
                     logging.info(f"Removing component label [{label}]")
                     component_labels.remove(label)
