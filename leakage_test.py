@@ -1,4 +1,5 @@
 import glob
+import itertools
 import os
 import pickle
 import networkx as nx
@@ -61,20 +62,25 @@ def check_first_hop_leakage(dataset, train_graph, val_graph, test_graph):
 
 if __name__ == '__main__':
     datasets = ['1', '2', '3', '4']
+    sizes = ['small', 'medium', 'large']
+
     output_path = './data/output/'
-    for dataset in datasets:
+    for dataset, dataset_size in itertools.product(datasets, sizes):
         try:
             # Load the graphs
             train_graph = load_graph(
-                os.path.join(output_path, f'{dataset}_train'), f'{dataset}_train_*.pkl'
+                os.path.join(output_path, f'{dataset}_{dataset_size}_train'),
+                f'{dataset}_{dataset_size}_train.pkl'
             )
             val_graph = load_graph(
-                os.path.join(output_path, f'{dataset}_val'), f'{dataset}_val_*.pkl'
+                os.path.join(output_path, f'{dataset}_{dataset_size}_val'),
+                f'{dataset}_{dataset_size}_val.pkl'
             )
             test_graph = load_graph(
-                os.path.join(output_path, f'{dataset}_test'), f'{dataset}_test_*.pkl'
+                os.path.join(output_path, f'{dataset}_{dataset_size}_test'),
+                f'{dataset}_{dataset_size}_test.pkl'
             )
-            check_first_hop_leakage(dataset, train_graph, val_graph, test_graph)
+            check_first_hop_leakage(f'{dataset}_{dataset_size}', train_graph, val_graph, test_graph)
         except FileNotFoundError as e:
             print(f"Error loading graphs for dataset {dataset}: {e}")
         except Exception as e:
