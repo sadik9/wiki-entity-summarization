@@ -41,134 +41,138 @@ These datasets contain different sets of seed nodes, categorized by various huma
 
 1. **[Dataset 1: Human Arts](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1-all.zip)**
     - **[1-small](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_small.zip)**:
-      - [1-small-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_small_unsupervised.zip)
-      - [1-small-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_small_train.zip)
-      - [1-small-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_small_val.zip)
-      - [1-small-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_small_test.zip)
+        - [1-small-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_small_unsupervised.zip)
+        - [1-small-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_small_train.zip)
+        - [1-small-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_small_val.zip)
+        - [1-small-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_small_test.zip)
 
-   - **[1-medium](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_medium.zip)**:
-     - [1-medium-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_medium_unsupervised.zip)
-     - [1-medium-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_medium_train.zip)
-     - [1-medium-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_medium_val.zip)
-     - [1-medium-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_medium_test.zip)
- 
-   - **[1-large](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_large.zip)**:
-     - [1-large-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_large_unsupervised.zip)
-     - [1-large-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_large_train.zip)
-     - [1-large-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_large_val.zip)
-     - [1-large-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_large_test.zip)
+    - **[1-medium](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_medium.zip)**:
+        - [1-medium-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_medium_unsupervised.zip)
+        - [1-medium-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_medium_train.zip)
+        - [1-medium-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_medium_val.zip)
+        - [1-medium-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_medium_test.zip)
+
+    - **[1-large](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_large.zip)**:
+        - [1-large-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_large_unsupervised.zip)
+        - [1-large-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_large_train.zip)
+        - [1-large-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_large_val.zip)
+        - [1-large-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_large_test.zip)
 
 2. **[Dataset 2: Cinema](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2-all.zip)**
-   - **[2-small](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_small.zip)**:
-     - [2-small-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_small_unsupervised.zip)
-     - [2-small-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_small_train.zip)
-     - [2-small-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_small_val.zip)
-     - [2-small-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_small_test.zip)
+    - **[2-small](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_small.zip)**:
+        - [2-small-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_small_unsupervised.zip)
+        - [2-small-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_small_train.zip)
+        - [2-small-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_small_val.zip)
+        - [2-small-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_small_test.zip)
 
-   - **[2-medium](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_medium.zip)**:
-     - [2-medium-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_medium_unsupervised.zip)
-     - [2-medium-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_medium_train.zip)
-     - [2-medium-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_medium_val.zip)
-     - [2-medium-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_medium_test.zip)
- 
-   - **[2-large](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_large.zip)**:
-     - [2-large-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_large_unsupervised.zip)
-     - [2-large-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_large_train.zip)
-     - [2-large-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_large_val.zip)
-     - [2-large-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_large_test.zip)
+    - **[2-medium](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_medium.zip)**:
+        - [2-medium-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_medium_unsupervised.zip)
+        - [2-medium-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_medium_train.zip)
+        - [2-medium-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_medium_val.zip)
+        - [2-medium-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_medium_test.zip)
 
-3. **[Dataset 3: Top Categories (unfiltered)](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3-all.zip)**
-   - **[3-small](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_small.zip)**:
-     - [3-small-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_small_unsupervised.zip)
-     - [3-small-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_small_train.zip)
-     - [3-small-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_small_val.zip)
-     - [3-small-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_small_test.zip)
+    - **[2-large](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_large.zip)**:
+        - [2-large-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_large_unsupervised.zip)
+        - [2-large-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_large_train.zip)
+        - [2-large-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_large_val.zip)
+        - [2-large-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_large_test.zip)
 
-   - **[3-medium](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_medium.zip)**:
-     - [3-medium-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_medium_unsupervised.zip)
-     - [3-medium-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_medium_train.zip)
-     - [3-medium-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_medium_val.zip)
-     - [3-medium-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_medium_test.zip)
- 
-   - **[3-large](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_large.zip)**:
-     - [3-large-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_large_unsupervised.zip)
-     - [3-large-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_large_train.zip)
-     - [3-large-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_large_val.zip)
-     - [3-large-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_large_test.zip)
+3. *
+   *[Dataset 3: Top Categories (unfiltered)](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3-all.zip)
+   **
+    - **[3-small](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_small.zip)**:
+        - [3-small-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_small_unsupervised.zip)
+        - [3-small-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_small_train.zip)
+        - [3-small-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_small_val.zip)
+        - [3-small-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_small_test.zip)
 
-4. **[Dataset 4: Top Categories (filtered by women)](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4-all.zip)**
-   - **[4-small](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_small.zip)**:
-     - [4-small-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_small_unsupervised.zip)
-     - [4-small-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_small_train.zip)
-     - [4-small-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_small_val.zip)
-     - [4-small-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_small_test.zip)
+    - **[3-medium](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_medium.zip)**:
+        - [3-medium-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_medium_unsupervised.zip)
+        - [3-medium-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_medium_train.zip)
+        - [3-medium-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_medium_val.zip)
+        - [3-medium-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_medium_test.zip)
 
-   - **[4-medium](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_medium.zip)**:
-     - [4-medium-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_medium_unsupervised.zip)
-     - [4-medium-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_medium_train.zip)
-     - [4-medium-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_medium_val.zip)
-     - [4-medium-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_medium_test.zip)
- 
-   - **[4-large](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_large.zip)**:
-     - [4-large-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_large_unsupervised.zip)
-     - [4-large-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_large_train.zip)
-     - [4-large-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_large_val.zip)
-     - [4-large-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_large_test.zip)
+    - **[3-large](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_large.zip)**:
+        - [3-large-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_large_unsupervised.zip)
+        - [3-large-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_large_train.zip)
+        - [3-large-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_large_val.zip)
+        - [3-large-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_large_test.zip)
+
+4. *
+   *[Dataset 4: Top Categories (filtered by women)](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4-all.zip)
+   **
+    - **[4-small](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_small.zip)**:
+        - [4-small-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_small_unsupervised.zip)
+        - [4-small-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_small_train.zip)
+        - [4-small-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_small_val.zip)
+        - [4-small-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_small_test.zip)
+
+    - **[4-medium](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_medium.zip)**:
+        - [4-medium-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_medium_unsupervised.zip)
+        - [4-medium-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_medium_train.zip)
+        - [4-medium-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_medium_val.zip)
+        - [4-medium-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_medium_test.zip)
+
+    - **[4-large](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_large.zip)**:
+        - [4-large-unsupervised](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_large_unsupervised.zip)
+        - [4-large-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_large_train.zip)
+        - [4-large-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_large_val.zip)
+        - [4-large-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_large_test.zip)
 
 **[Download All in One](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/all.zip)**
 
 ### Dataset Details
 
-| dataset               | #roots | #smmary_edges | #nodes | #edges | roots category distribution                                                                                                                                  | Running Time(sec) |
-|-----------------------|--------|---------------|--------|--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|
-| 1_small_unsupervised  | 494    | 10416         | 85346  | 136950 | actor=150<br/> composer=35<br/> film=41<br/> novelist=24<br/> painter=59<br/> poet=39<br/> screenwriter=17<br/> singer=72<br/> writer=57                     | 91.934            |
-| 1_small_train         | 346    | 7234          | 61885  | 96497  | actor=105<br/> composer=24<br/> film=29<br/> novelist=17<br/> painter=42<br/> poet=27<br/> screenwriter=12<br/> singer=50<br/> writer=40                     | 66.023            |
-| 1_small_val           | 74     | 1572          | 14763  | 20795  | actor=23<br/> composer=5<br/> film=6<br/> novelist=4<br/> painter=9<br/> poet=6<br/> screenwriter=2<br/> singer=11<br/> writer=8                             | 14.364            |
-| 1_small_test          | 74     | 1626          | 15861  | 22029  | actor=22<br/> composer=6<br/> film=6<br/> novelist=3<br/> painter=8<br/> poet=6<br/> screenwriter=3<br/> singer=11<br/> writer=9                             | 14.6              |
-| 1_medium_unsupervised | 494    | 10416         | 128061 | 220263 | actor=150<br/> composer=35<br/> film=41<br/> novelist=24<br/> painter=59<br/> poet=39<br/> screenwriter=17<br/> singer=72<br/> writer=57                     | 155.368           |
-| 1_medium_train        | 346    | 7234          | 93251  | 155667 | actor=105<br/> composer=24<br/> film=29<br/> novelist=17<br/> painter=42<br/> poet=27<br/> screenwriter=12<br/> singer=50<br/> writer=40                     | 111.636           |
-| 1_medium_val          | 74     | 1572          | 22214  | 33547  | actor=23<br/> composer=5<br/> film=6<br/> novelist=4<br/> painter=9<br/> poet=6<br/> screenwriter=2<br/> singer=11<br/> writer=8                             | 22.957            |
-| 1_medium_test         | 74     | 1626          | 24130  | 35980  | actor=22<br/> composer=6<br/> film=6<br/> novelist=3<br/> painter=8<br/> poet=6<br/> screenwriter=3<br/> singer=11<br/> writer=9                             | 26.187            |
-| 1_large_unsupervised  | 494    | 10416         | 239491 | 466905 | actor=150<br/> composer=35<br/> film=41<br/> novelist=24<br/> painter=59<br/> poet=39<br/> screenwriter=17<br/> singer=72<br/> writer=57                     | 353.113           |
-| 1_large_train         | 346    | 7234          | 176057 | 332279 | actor=105<br/> composer=24<br/> film=29<br/> novelist=17<br/> painter=42<br/> poet=27<br/> screenwriter=12<br/> singer=50<br/> writer=40                     | 244.544           |
-| 1_large_val           | 74     | 1572          | 42745  | 71734  | actor=23<br/> composer=5<br/> film=6<br/> novelist=4<br/> painter=9<br/> poet=6<br/> screenwriter=2<br/> singer=11<br/> writer=8                             | 57.263            |
-| 1_large_test          | 74     | 1626          | 46890  | 77931  | actor=22<br/> composer=6<br/> film=6<br/> novelist=3<br/> painter=8<br/> poet=6<br/> screenwriter=3<br/> singer=11<br/> writer=9                             | 60.466            |
-| 2_small_unsupervised  | 493    | 11750         | 70753  | 126915 | actor=405<br/> film=88                                                                                                                                       | 118.014           |
-| 2_small_train         | 345    | 8374          | 52712  | 89306  | actor=284<br/> film=61                                                                                                                                       | 84.364            |
-| 2_small_val           | 73     | 1650          | 13362  | 19280  | actor=59<br/> film=14                                                                                                                                        | 18.651            |
-| 2_small_test          | 75     | 1744          | 14777  | 21567  | actor=62<br/> film=13                                                                                                                                        | 19.851            |
-| 2_medium_unsupervised | 493    | 11750         | 101529 | 196061 | actor=405<br/> film=88                                                                                                                                       | 196.413           |
-| 2_medium_train        | 345    | 8374          | 75900  | 138897 | actor=284<br/> film=61                                                                                                                                       | 142.091           |
-| 2_medium_val          | 73     | 1650          | 19674  | 30152  | actor=59<br/> film=14                                                                                                                                        | 31.722            |
-| 2_medium_test         | 75     | 1744          | 22102  | 34499  | actor=62<br/> film=13                                                                                                                                        | 33.674            |
-| 2_large_unsupervised  | 493    | 11750         | 185098 | 397546 | actor=405<br/> film=88                                                                                                                                       | 475.679           |
-| 2_large_train         | 345    | 8374          | 139598 | 284417 | actor=284<br/> film=61                                                                                                                                       | 333.148           |
-| 2_large_val           | 73     | 1650          | 37352  | 63744  | actor=59<br/> film=14                                                                                                                                        | 68.62             |
-| 2_large_test          | 75     | 1744          | 43238  | 74205  | actor=62<br/> film=13                                                                                                                                        | 87.07             |
-| 3_small_unsupervised  | 493    | 9853          | 79825  | 125912 | actor=58<br/> football=156<br/> journalist=14<br/> lawyer=16<br/> painter=23<br/> player=25<br/> politician=125<br/> singer=27<br/> sport=21<br/> writer=28  | 126.119           |
-| 3_small_train         | 345    | 6832          | 57529  | 87768  | actor=41<br/> football=109<br/> journalist=10<br/> lawyer=11<br/> painter=16<br/> player=17<br/> politician=87<br/> singer=19<br/> sport=15<br/> writer=20   | 89.874            |
-| 3_small_val           | 74     | 1548          | 15769  | 21351  | actor=9<br/> football=23<br/> journalist=2<br/> lawyer=3<br/> painter=3<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 21.021            |
-| 3_small_test          | 74     | 1484          | 15657  | 21145  | actor=8<br/> football=24<br/> journalist=2<br/> lawyer=2<br/> painter=4<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 21.743            |
-| 3_medium_unsupervised | 493    | 9853          | 119305 | 198663 | actor=58<br/> football=156<br/> journalist=14<br/> lawyer=16<br/> painter=23<br/> player=25<br/> politician=125<br/> singer=27<br/> sport=21<br/> writer=28  | 208.157           |
-| 3_medium_train        | 345    | 6832          | 86434  | 138676 | actor=41<br/> football=109<br/> journalist=10<br/> lawyer=11<br/> painter=16<br/> player=17<br/> politician=87<br/> singer=19<br/> sport=15<br/> writer=20   | 141.563           |
-| 3_medium_val          | 74     | 1548          | 24230  | 34636  | actor=9<br/> football=23<br/> journalist=2<br/> lawyer=3<br/> painter=3<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 36.045            |
-| 3_medium_test         | 74     | 1484          | 24117  | 34157  | actor=8<br/> football=24<br/> journalist=2<br/> lawyer=2<br/> painter=4<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 36.967            |
-| 3_large_unsupervised  | 493    | 9853          | 230442 | 412766 | actor=58<br/> football=156<br/> journalist=14<br/> lawyer=16<br/> painter=23<br/> player=25<br/> politician=125<br/> singer=27<br/> sport=21<br/> writer=28  | 489.409           |
-| 3_large_train         | 345    | 6832          | 166685 | 290069 | actor=41<br/> football=109<br/> journalist=10<br/> lawyer=11<br/> painter=16<br/> player=17<br/> politician=87<br/> singer=19<br/> sport=15<br/> writer=20   | 334.864           |
-| 3_large_val           | 74     | 1548          | 48205  | 74387  | actor=9<br/> football=23<br/> journalist=2<br/> lawyer=3<br/> painter=3<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 84.089            |
-| 3_large_test          | 74     | 1484          | 47981  | 72845  | actor=8<br/> football=24<br/> journalist=2<br/> lawyer=2<br/> painter=4<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 92.545            |
-| 4_small_unsupervised  | 468    | 8338          | 79926  | 123193 | actor=141<br/> athletic=25<br/> football=24<br/> journalist=16<br/> painter=16<br/> player=32<br/> politician=81<br/> singer=69<br/> sport=18<br/> writer=46 | 177.63            |
-| 4_small_train         | 330    | 5587          | 58329  | 87492  | actor=98<br/> athletic=18<br/> football=17<br/> journalist=9<br/> painter=13<br/> player=22<br/> politician=57<br/> singer=48<br/> sport=14<br/> writer=34   | 127.614           |
-| 4_small_val           | 68     | 1367          | 14148  | 19360  | actor=21<br/> athletic=4<br/> football=3<br/> journalist=4<br/> painter=1<br/> player=5<br/> politician=13<br/> singer=11<br/> sport=1<br/> writer=5         | 29.081            |
-| 4_small_test          | 70     | 1387          | 13642  | 18567  | actor=22<br/> athletic=3<br/> football=4<br/> journalist=3<br/> painter=2<br/> player=5<br/> politician=11<br/> singer=10<br/> sport=3<br/> writer=7         | 27.466            |
-| 4_medium_unsupervised | 468    | 8338          | 122728 | 196838 | actor=141<br/> athletic=25<br/> football=24<br/> journalist=16<br/> painter=16<br/> player=32<br/> politician=81<br/> singer=69<br/> sport=18<br/> writer=46 | 301.718           |
-| 4_medium_train        | 330    | 5587          | 89922  | 140505 | actor=98<br/> athletic=18<br/> football=17<br/> journalist=9<br/> painter=13<br/> player=22<br/> politician=57<br/> singer=48<br/> sport=14<br/> writer=34   | 217.699           |
-| 4_medium_val          | 68     | 1367          | 21978  | 31230  | actor=21<br/> athletic=4<br/> football=3<br/> journalist=4<br/> painter=1<br/> player=5<br/> politician=13<br/> singer=11<br/> sport=1<br/> writer=5         | 46.793            |
-| 4_medium_test         | 70     | 1387          | 21305  | 29919  | actor=22<br/> athletic=3<br/> football=4<br/> journalist=3<br/> painter=2<br/> player=5<br/> politician=11<br/> singer=10<br/> sport=3<br/> writer=7         | 46.317            |
-| 4_large_unsupervised  | 468    | 8338          | 248012 | 413895 | actor=141<br/> athletic=25<br/> football=24<br/> journalist=16<br/> painter=16<br/> player=32<br/> politician=81<br/> singer=69<br/> sport=18<br/> writer=46 | 768.99            |
-| 4_large_train         | 330    | 5587          | 183710 | 297686 | actor=98<br/> athletic=18<br/> football=17<br/> journalist=9<br/> painter=13<br/> player=22<br/> politician=57<br/> singer=48<br/> sport=14<br/> writer=34   | 544.893           |
-| 4_large_val           | 68     | 1367          | 46018  | 67193  | actor=21<br/> athletic=4<br/> football=3<br/> journalist=4<br/> painter=1<br/> player=5<br/> politician=13<br/> singer=11<br/> sport=1<br/> writer=5         | 116.758           |
-| 4_large_test          | 70     | 1387          | 44193  | 63563  | actor=22<br/> athletic=3<br/> football=4<br/> journalist=3<br/> painter=2<br/> player=5<br/> politician=11<br/> singer=10<br/> sport=3<br/> writer=7         | 118.524           |
+| dataset               | #roots | #smmary_edges | #nodes | #edges | #predicates | roots category distribution                                                                                                                                  | Running Time(sec) |
+|-----------------------|--------|---------------|--------|--------|-------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|
+| 1_small_unsupervised  | 494    | 10416         | 85346  | 136950 | 547         | actor=150<br/> composer=35<br/> film=41<br/> novelist=24<br/> painter=59<br/> poet=39<br/> screenwriter=17<br/> singer=72<br/> writer=57                     | 91.934            |
+| 1_small_train         | 346    | 7234          | 61885  | 96497  | 508         | actor=105<br/> composer=24<br/> film=29<br/> novelist=17<br/> painter=42<br/> poet=27<br/> screenwriter=12<br/> singer=50<br/> writer=40                     | 66.023            |
+| 1_small_val           | 74     | 1572          | 14763  | 20795  | 340         | actor=23<br/> composer=5<br/> film=6<br/> novelist=4<br/> painter=9<br/> poet=6<br/> screenwriter=2<br/> singer=11<br/> writer=8                             | 14.364            |
+| 1_small_test          | 74     | 1626          | 15861  | 22029  | 350         | actor=22<br/> composer=6<br/> film=6<br/> novelist=3<br/> painter=8<br/> poet=6<br/> screenwriter=3<br/> singer=11<br/> writer=9                             | 14.6              |
+| 1_medium_unsupervised | 494    | 10416         | 128061 | 220263 | 604         | actor=150<br/> composer=35<br/> film=41<br/> novelist=24<br/> painter=59<br/> poet=39<br/> screenwriter=17<br/> singer=72<br/> writer=57                     | 155.368           |
+| 1_medium_train        | 346    | 7234          | 93251  | 155667 | 566         | actor=105<br/> composer=24<br/> film=29<br/> novelist=17<br/> painter=42<br/> poet=27<br/> screenwriter=12<br/> singer=50<br/> writer=40                     | 111.636           |
+| 1_medium_val          | 74     | 1572          | 22214  | 33547  | 375         | actor=23<br/> composer=5<br/> film=6<br/> novelist=4<br/> painter=9<br/> poet=6<br/> screenwriter=2<br/> singer=11<br/> writer=8                             | 22.957            |
+| 1_medium_test         | 74     | 1626          | 24130  | 35980  | 394         | actor=22<br/> composer=6<br/> film=6<br/> novelist=3<br/> painter=8<br/> poet=6<br/> screenwriter=3<br/> singer=11<br/> writer=9                             | 26.187            |
+| 1_large_unsupervised  | 494    | 10416         | 239491 | 466905 | 703         | actor=150<br/> composer=35<br/> film=41<br/> novelist=24<br/> painter=59<br/> poet=39<br/> screenwriter=17<br/> singer=72<br/> writer=57                     | 353.113           |
+| 1_large_train         | 346    | 7234          | 176057 | 332279 | 661         | actor=105<br/> composer=24<br/> film=29<br/> novelist=17<br/> painter=42<br/> poet=27<br/> screenwriter=12<br/> singer=50<br/> writer=40                     | 244.544           |
+| 1_large_val           | 74     | 1572          | 42745  | 71734  | 446         | actor=23<br/> composer=5<br/> film=6<br/> novelist=4<br/> painter=9<br/> poet=6<br/> screenwriter=2<br/> singer=11<br/> writer=8                             | 57.263            |
+| 1_large_test          | 74     | 1626          | 46890  | 77931  | 493         | actor=22<br/> composer=6<br/> film=6<br/> novelist=3<br/> painter=8<br/> poet=6<br/> screenwriter=3<br/> singer=11<br/> writer=9                             | 60.466            |
+| 2_small_unsupervised  | 493    | 11750         | 70753  | 126915 | 469         | actor=405<br/> film=88                                                                                                                                       | 118.014           |
+| 2_small_train         | 345    | 8374          | 52712  | 89306  | 437         | actor=284<br/> film=61                                                                                                                                       | 84.364            |
+| 2_small_val           | 73     | 1650          | 13362  | 19280  | 305         | actor=59<br/> film=14                                                                                                                                        | 18.651            |
+| 2_small_test          | 75     | 1744          | 14777  | 21567  | 313         | actor=62<br/> film=13                                                                                                                                        | 19.851            |
+| 2_medium_unsupervised | 493    | 11750         | 101529 | 196061 | 541         | actor=405<br/> film=88                                                                                                                                       | 196.413           |
+| 2_medium_train        | 345    | 8374          | 75900  | 138897 | 491         | actor=284<br/> film=61                                                                                                                                       | 142.091           |
+| 2_medium_val          | 73     | 1650          | 19674  | 30152  | 344         | actor=59<br/> film=14                                                                                                                                        | 31.722            |
+| 2_medium_test         | 75     | 1744          | 22102  | 34499  | 342         | actor=62<br/> film=13                                                                                                                                        | 33.674            |
+| 2_large_unsupervised  | 493    | 11750         | 185098 | 397546 | 614         | actor=405<br/> film=88                                                                                                                                       | 475.679           |
+| 2_large_train         | 345    | 8374          | 139598 | 284417 | 575         | actor=284<br/> film=61                                                                                                                                       | 333.148           |
+| 2_large_val           | 73     | 1650          | 37352  | 63744  | 412         | actor=59<br/> film=14                                                                                                                                        | 68.62             |
+| 2_large_test          | 75     | 1744          | 43238  | 74205  | 426         | actor=62<br/> film=13                                                                                                                                        | 87.07             |
+| 3_small_unsupervised  | 493    | 9853          | 79825  | 125912 | 616         | actor=58<br/> football=156<br/> journalist=14<br/> lawyer=16<br/> painter=23<br/> player=25<br/> politician=125<br/> singer=27<br/> sport=21<br/> writer=28  | 126.119           |
+| 3_small_train         | 345    | 6832          | 57529  | 87768  | 575         | actor=41<br/> football=109<br/> journalist=10<br/> lawyer=11<br/> painter=16<br/> player=17<br/> politician=87<br/> singer=19<br/> sport=15<br/> writer=20   | 89.874            |
+| 3_small_val           | 74     | 1548          | 15769  | 21351  | 405         | actor=9<br/> football=23<br/> journalist=2<br/> lawyer=3<br/> painter=3<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 21.021            |
+| 3_small_test          | 74     | 1484          | 15657  | 21145  | 384         | actor=8<br/> football=24<br/> journalist=2<br/> lawyer=2<br/> painter=4<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 21.743            |
+| 3_medium_unsupervised | 493    | 9853          | 119305 | 198663 | 670         | actor=58<br/> football=156<br/> journalist=14<br/> lawyer=16<br/> painter=23<br/> player=25<br/> politician=125<br/> singer=27<br/> sport=21<br/> writer=28  | 208.157           |
+| 3_medium_train        | 345    | 6832          | 86434  | 138676 | 633         | actor=41<br/> football=109<br/> journalist=10<br/> lawyer=11<br/> painter=16<br/> player=17<br/> politician=87<br/> singer=19<br/> sport=15<br/> writer=20   | 141.563           |
+| 3_medium_val          | 74     | 1548          | 24230  | 34636  | 463         | actor=9<br/> football=23<br/> journalist=2<br/> lawyer=3<br/> painter=3<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 36.045            |
+| 3_medium_test         | 74     | 1484          | 24117  | 34157  | 462         | actor=8<br/> football=24<br/> journalist=2<br/> lawyer=2<br/> painter=4<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 36.967            |
+| 3_large_unsupervised  | 493    | 9853          | 230442 | 412766 | 769         | actor=58<br/> football=156<br/> journalist=14<br/> lawyer=16<br/> painter=23<br/> player=25<br/> politician=125<br/> singer=27<br/> sport=21<br/> writer=28  | 489.409           |
+| 3_large_train         | 345    | 6832          | 166685 | 290069 | 725         | actor=41<br/> football=109<br/> journalist=10<br/> lawyer=11<br/> painter=16<br/> player=17<br/> politician=87<br/> singer=19<br/> sport=15<br/> writer=20   | 334.864           |
+| 3_large_val           | 74     | 1548          | 48205  | 74387  | 549         | actor=9<br/> football=23<br/> journalist=2<br/> lawyer=3<br/> painter=3<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 84.089            |
+| 3_large_test          | 74     | 1484          | 47981  | 72845  | 546         | actor=8<br/> football=24<br/> journalist=2<br/> lawyer=2<br/> painter=4<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 92.545            |
+| 4_small_unsupervised  | 468    | 8338          | 79926  | 123193 | 571         | actor=141<br/> athletic=25<br/> football=24<br/> journalist=16<br/> painter=16<br/> player=32<br/> politician=81<br/> singer=69<br/> sport=18<br/> writer=46 | 177.63            |
+| 4_small_train         | 330    | 5587          | 58329  | 87492  | 521         | actor=98<br/> athletic=18<br/> football=17<br/> journalist=9<br/> painter=13<br/> player=22<br/> politician=57<br/> singer=48<br/> sport=14<br/> writer=34   | 127.614           |
+| 4_small_val           | 68     | 1367          | 14148  | 19360  | 344         | actor=21<br/> athletic=4<br/> football=3<br/> journalist=4<br/> painter=1<br/> player=5<br/> politician=13<br/> singer=11<br/> sport=1<br/> writer=5         | 29.081            |
+| 4_small_test          | 70     | 1387          | 13642  | 18567  | 360         | actor=22<br/> athletic=3<br/> football=4<br/> journalist=3<br/> painter=2<br/> player=5<br/> politician=11<br/> singer=10<br/> sport=3<br/> writer=7         | 27.466            |
+| 4_medium_unsupervised | 468    | 8338          | 122728 | 196838 | 631         | actor=141<br/> athletic=25<br/> football=24<br/> journalist=16<br/> painter=16<br/> player=32<br/> politician=81<br/> singer=69<br/> sport=18<br/> writer=46 | 301.718           |
+| 4_medium_train        | 330    | 5587          | 89922  | 140505 | 600         | actor=98<br/> athletic=18<br/> football=17<br/> journalist=9<br/> painter=13<br/> player=22<br/> politician=57<br/> singer=48<br/> sport=14<br/> writer=34   | 217.699           |
+| 4_medium_val          | 68     | 1367          | 21978  | 31230  | 409         | actor=21<br/> athletic=4<br/> football=3<br/> journalist=4<br/> painter=1<br/> player=5<br/> politician=13<br/> singer=11<br/> sport=1<br/> writer=5         | 46.793            |
+| 4_medium_test         | 70     | 1387          | 21305  | 29919  | 394         | actor=22<br/> athletic=3<br/> football=4<br/> journalist=3<br/> painter=2<br/> player=5<br/> politician=11<br/> singer=10<br/> sport=3<br/> writer=7         | 46.317            |
+| 4_large_unsupervised  | 468    | 8338          | 248012 | 413895 | 722         | actor=141<br/> athletic=25<br/> football=24<br/> journalist=16<br/> painter=16<br/> player=32<br/> politician=81<br/> singer=69<br/> sport=18<br/> writer=46 | 768.99            |
+| 4_large_train         | 330    | 5587          | 183710 | 297686 | 676         | actor=98<br/> athletic=18<br/> football=17<br/> journalist=9<br/> painter=13<br/> player=22<br/> politician=57<br/> singer=48<br/> sport=14<br/> writer=34   | 544.893           |
+| 4_large_val           | 68     | 1367          | 46018  | 67193  | 492         | actor=21<br/> athletic=4<br/> football=3<br/> journalist=4<br/> painter=1<br/> player=5<br/> politician=13<br/> singer=11<br/> sport=1<br/> writer=5         | 116.758           |
+| 4_large_test          | 70     | 1387          | 44193  | 63563  | 472         | actor=22<br/> athletic=3<br/> football=4<br/> journalist=3<br/> painter=2<br/> player=5<br/> politician=11<br/> singer=10<br/> sport=3<br/> writer=7         | 118.524           |
 
 **Keep in mind that by providing a new set of seed nodes, you can generate the output for your own dataset.**
 
@@ -196,11 +200,10 @@ import networkx as nx
 
 with open('2.pkl', 'rb') as f:
     G: nx.MultiDiGraph = pickle.load(f)
-    
+
 node_iter = iter(G.nodes(data=True))
 outedge_iter = iter(G.out_edges(data=True))
 inedge_iter = iter(G.in_edges(data=True))
-
 
 print(next(node_iter))
 """
@@ -243,7 +246,6 @@ print(next(node_iter))
     'wikipedia_id': 1210303
 })
 """
-
 
 print(next(outedge_iter))
 """

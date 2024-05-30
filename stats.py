@@ -2,6 +2,8 @@ import itertools
 import os
 import pickle
 
+import networkx as nx
+
 
 def find_pickle_files(directory):
     pickle_files = {}
@@ -17,7 +19,7 @@ def find_pickle_files(directory):
 
 def process_graph_file(file_path):
     with open(file_path, 'rb') as file:
-        G = pickle.load(file)
+        G: nx.MultiGraph = pickle.load(file)
 
     # Extract node and edge information
     nodes_data = list(G.nodes(data=True))
@@ -27,6 +29,7 @@ def process_graph_file(file_path):
     num_summary_edges = sum(1 for _, _, data in edges_data if 'summary_for' in data)
     num_nodes = G.number_of_nodes()
     num_edges = G.number_of_edges()
+    predicates = set(data['predicate'] for _, _, data in edges_data if 'predicate' in data)
 
     category_distribution = {}
     for _, data in nodes_data:
@@ -43,6 +46,7 @@ def process_graph_file(file_path):
         "num_summary_edges": num_summary_edges,
         "num_nodes": num_nodes,
         "num_edges": num_edges,
+        "num_predicates": len(predicates),
         "category_distribution_str": category_distribution_str,
     }
 
@@ -58,11 +62,14 @@ def generate_output(directory, files, base_url, time_report):
         file_urls += f"{file_url} \n"
         output_rows.append(
             f"| {f} | {result['num_roots']} | {result['num_summary_edges']} | "
-            f"{result['num_nodes']} | {result['num_edges']} | {result['category_distribution_str']} | {time_report[f]}|"
+            f"{result['num_nodes']} | {result['num_edges']} | {result['num_predicates']} |"
+            f" {result['category_distribution_str']} | {time_report[f]}|"
         )
 
-    header = "| dataset | #roots | #smmary_edges | #nodes | #edges | roots category distribution | Running Time(sec) |"
-    separator = "|-------------|--------|---------------|--------|--------|------------------------------|------------|"
+    header = ("| dataset | #roots | #smmary_edges | #nodes | #edges | #predicates | "
+              "roots category distribution | Running Time(sec) |")
+    separator = ("|-------------|--------|---------------|--------|-----|--------|"
+                 "------------------------------|------------|")
     output = f"{header}\n{separator}\n" + "\n".join(output_rows)
 
     return output, file_urls
