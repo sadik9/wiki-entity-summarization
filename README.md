@@ -372,7 +372,7 @@ To re-construct our pre-generated datasets, you can use the following command:
 python3 human_history_dataset.py
 ```
 
-** This project uses our [pre-processor project](https://github.com/msorkhpar/wiki-entity-summarization-preprocessor)
+**This project uses our [pre-processor project](https://github.com/msorkhpar/wiki-entity-summarization-preprocessor)
 databases. Make sure you have loaded the data and run the databases properly.**
 
 ## License
