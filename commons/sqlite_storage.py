@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import re
 import sqlite3
 from functools import lru_cache
 from functools import wraps

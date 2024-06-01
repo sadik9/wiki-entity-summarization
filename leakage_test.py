@@ -2,7 +2,6 @@ import glob
 import itertools
 import os
 import pickle
-import networkx as nx
 
 
 def load_graph(root_dir, file_path_pattern):

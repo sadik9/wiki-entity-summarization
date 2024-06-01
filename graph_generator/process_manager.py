@@ -20,7 +20,7 @@ from graph_generator.config import Config
 logger = logging.getLogger(__name__)
 
 class ProcessManager:
-    def __init__(self, name: str, seed_nodes: list, min_random_walk_number=50, max_random_walk_number=300,
+    def __init__(self, name: str, seed_nodes: list[str], min_random_walk_number=50, max_random_walk_number=300,
                  categories: list[str] = None):
         self.hashcode = None
         self.metadata_db_path: str = ""

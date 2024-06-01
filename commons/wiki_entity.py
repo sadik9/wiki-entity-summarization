@@ -1,4 +1,4 @@
-from commons.neo4j_storage import fetch_summaries, fetch_first_neighbors
+from commons.neo4j_storage import fetch_summaries
 from commons.pg_storage import fetch_wiki_mapping, fetch_predicate_metadata, fetch_wikidata_metadata
 from commons.wiki_mapping import WikiMapping
 
