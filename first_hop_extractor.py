@@ -35,9 +35,9 @@ if __name__ == '__main__':
 
     dataset_configs = {
         '1': './data/seed_nodes/1/1.csv',
-        '2': './data/seed_nodes/1/2.csv',
-        '3': './data/seed_nodes/1/3.csv',
-        '4': './data/seed_nodes/1/4.csv',
+        '2': './data/seed_nodes/2/2.csv',
+        '3': './data/seed_nodes/3/3.csv',
+        '4': './data/seed_nodes/4/4.csv',
     }
     os.makedirs(f"{config.output_path}/first_hop_graph", exist_ok=True)
     for name, path in dataset_configs.items():
