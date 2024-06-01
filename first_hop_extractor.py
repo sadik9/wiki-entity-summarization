@@ -9,6 +9,14 @@ import pandas as pd
 from commons.neo4j_storage import fetch_first_neighbors, fetch_node_degree
 from graph_generator.config import Config
 
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s %(levelname)s:%(message)s',
+    handlers=[
+        logging.StreamHandler()
+    ]
+)
+
 logger = logging.getLogger(__name__)
 
 
