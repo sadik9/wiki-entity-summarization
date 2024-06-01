@@ -6,7 +6,7 @@ from functools import lru_cache
 
 import pandas as pd
 
-from graph_generator import ProcessManager
+from graph_generator.process_manager import ProcessManager
 from graph_generator.config import Config
 
 logging.basicConfig(

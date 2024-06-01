@@ -1,6 +1,6 @@
 import logging
 
-from graph_generator import ProcessManager
+from graph_generator.process_manager import ProcessManager
 from graph_generator.config import Config
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s:%(message)s')
