@@ -4,6 +4,7 @@ import hashlib
 import logging
 import os
 import pickle
+import random
 
 import networkx as nx
 
@@ -18,6 +19,7 @@ from graph_generator.single_component_builder import SingleComponentBuilder
 from graph_generator.config import Config
 
 logger = logging.getLogger(__name__)
+
 
 class ProcessManager:
     def __init__(self, name: str, seed_nodes: list[str], min_random_walk_number=50, max_random_walk_number=300,
@@ -47,6 +49,20 @@ class ProcessManager:
             with open(path, "rb") as f:
                 return pickle.load(f)
         return None
+
+    @staticmethod
+    def _shuffle_graph(graph: nx.MultiDiGraph) -> nx.MultiDiGraph:
+        nodes = list(graph.nodes(data=True))
+        edges = list(graph.edges(data=True))
+
+        random.shuffle(nodes)
+        random.shuffle(edges)
+
+        shuffled_graph: nx.MultiDiGraph = nx.MultiDiGraph()
+        shuffled_graph.add_nodes_from(nodes)
+        for s,o, data in edges:
+            shuffled_graph.add_edge(s, o, key=data['predicate'], **data)
+        return shuffled_graph
 
     def _update_seed_nodes_additional_info(self):
         summaries = {}
@@ -207,6 +223,7 @@ class ProcessManager:
                 )
                 .build_final_graph()
             )
+            self.final_graph = self._shuffle_graph(self.final_graph)
             with open(self.final_graph_path, "wb") as f:
                 pickle.dump(self.final_graph, f)
                 logger.info(f"Finalized graph saved at {self.final_graph_path}")

@@ -10,6 +10,38 @@ to connect the components. The end result is a heterogeneous graph with nodes an
 <br/>
 ![A single root entity with its summary edges and other expanded edges by random walk](/Wiki-es-example.drawio.svg)
 
+## Loading the Datasets
+
+To load the dataset we have introduced a toolkit that can be used to download, load, work, and evaluate 48 
+Wiki-Entity-Summarization datasets. The toolkit is available as a Python package and can be installed using pip:
+
+```bash
+pip install wikes-toolkit
+```
+
+A simple example of how to use the toolkit is as follows:
+
+```python
+from wikes_toolkit import WikESToolkit, V1, WikESGraph
+
+toolkit = WikESToolkit(save_path="./data")  # save_path is optional
+G = toolkit.load_graph(
+    WikESGraph,
+    V1.First.SMALL_FULL,
+    entity_formatter=lambda e: f"Entity({e.wikidata_label})",
+    predicate_formatter=lambda p: f"Predicate({p.label})",
+    triple_formatter=lambda
+        t: f"({t.subject_entity.wikidata_label})-[{t.predicate.label}]-> ({t.object_entity.wikidata_label})"
+)
+
+root_nodes = G.root_entities()
+nodes = G.entities()
+
+```
+
+Please refer to the [Wiki-Entity-Summarization-Toolkit](https://github.com/msorkhpar/wiki-entity-summarization-toolkit) 
+repository for more information.
+
 ## Process Overview
 
 ### 1. **Building the Summary Graph**
@@ -39,83 +71,83 @@ These datasets contain different sets of seed nodes, categorized by various huma
 
 ### Available Datasets
 
-1. **[Dataset 1: Human Arts](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1-all.zip)**
-    - **[1-small-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_small.zip)**:
-        - [1-small](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_small_unsupervised.zip)
-        - [1-small-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_small_train.zip)
-        - [1-small-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_small_val.zip)
-        - [1-small-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_small_test.zip)
+1. **[Dataset 1: Human Arts](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1-all.zip)**
+    - **[1-small-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_small.zip)**:
+        - [1-small](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_small_unsupervised.zip)
+        - [1-small-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_small_train.zip)
+        - [1-small-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_small_val.zip)
+        - [1-small-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_small_test.zip)
 
-    - **[1-medium-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_medium.zip)**:
-        - [1-medium](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_medium_unsupervised.zip)
-        - [1-medium-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_medium_train.zip)
-        - [1-medium-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_medium_val.zip)
-        - [1-medium-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_medium_test.zip)
+    - **[1-medium-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_medium.zip)**:
+        - [1-medium](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_medium_unsupervised.zip)
+        - [1-medium-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_medium_train.zip)
+        - [1-medium-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_medium_val.zip)
+        - [1-medium-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_medium_test.zip)
 
-    - **[1-large-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_large.zip)**:
-        - [1-large](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_large_unsupervised.zip)
-        - [1-large-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_large_train.zip)
-        - [1-large-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_large_val.zip)
-        - [1-large-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/1_large_test.zip)
+    - **[1-large-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large.zip)**:
+        - [1-large](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large_unsupervised.zip)
+        - [1-large-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large_train.zip)
+        - [1-large-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large_val.zip)
+        - [1-large-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large_test.zip)
 
-2. **[Dataset 2: Cinema](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2-all.zip)**
-    - **[2-small-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_small.zip)**:
-        - [2-small](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_small_unsupervised.zip)
-        - [2-small-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_small_train.zip)
-        - [2-small-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_small_val.zip)
-        - [2-small-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_small_test.zip)
+2. **[Dataset 2: Cinema](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2-all.zip)**
+    - **[2-small-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_small.zip)**:
+        - [2-small](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_small_unsupervised.zip)
+        - [2-small-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_small_train.zip)
+        - [2-small-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_small_val.zip)
+        - [2-small-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_small_test.zip)
 
-    - **[2-medium-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_medium.zip)**:
-        - [2-medium](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_medium_unsupervised.zip)
-        - [2-medium-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_medium_train.zip)
-        - [2-medium-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_medium_val.zip)
-        - [2-medium-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_medium_test.zip)
+    - **[2-medium-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_medium.zip)**:
+        - [2-medium](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_medium_unsupervised.zip)
+        - [2-medium-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_medium_train.zip)
+        - [2-medium-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_medium_val.zip)
+        - [2-medium-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_medium_test.zip)
 
-    - **[2-large-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_large.zip)**:
-        - [2-large](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_large_unsupervised.zip)
-        - [2-large-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_large_train.zip)
-        - [2-large-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_large_val.zip)
-        - [2-large-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/2_large_test.zip)
+    - **[2-large-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large.zip)**:
+        - [2-large](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large_unsupervised.zip)
+        - [2-large-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large_train.zip)
+        - [2-large-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large_val.zip)
+        - [2-large-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large_test.zip)
 
-3. **[Dataset 3: Top Categories (unfiltered)](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3-all.zip)**
-    - **[3-small-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_small.zip)**:
-        - [3-small](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_small_unsupervised.zip)
-        - [3-small-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_small_train.zip)
-        - [3-small-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_small_val.zip)
-        - [3-small-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_small_test.zip)
+3. **[Dataset 3: Top Categories (unfiltered)](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3-all.zip)**
+    - **[3-small-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_small.zip)**:
+        - [3-small](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_small_unsupervised.zip)
+        - [3-small-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_small_train.zip)
+        - [3-small-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_small_val.zip)
+        - [3-small-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_small_test.zip)
 
-    - **[3-medium-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_medium.zip)**:
-        - [3-medium](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_medium_unsupervised.zip)
-        - [3-medium-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_medium_train.zip)
-        - [3-medium-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_medium_val.zip)
-        - [3-medium-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_medium_test.zip)
+    - **[3-medium-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_medium.zip)**:
+        - [3-medium](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_medium_unsupervised.zip)
+        - [3-medium-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_medium_train.zip)
+        - [3-medium-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_medium_val.zip)
+        - [3-medium-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_medium_test.zip)
 
-    - **[3-large-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_large.zip)**:
-        - [3-large](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_large_unsupervised.zip)
-        - [3-large-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_large_train.zip)
-        - [3-large-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_large_val.zip)
-        - [3-large-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/3_large_test.zip)
+    - **[3-large-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large.zip)**:
+        - [3-large](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large_unsupervised.zip)
+        - [3-large-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large_train.zip)
+        - [3-large-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large_val.zip)
+        - [3-large-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large_test.zip)
 
-4. **[Dataset 4: Top Categories (filtered by women)](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4-all.zip)**
-    - **[4-small-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_small.zip)**:
-        - [4-small](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_small_unsupervised.zip)
-        - [4-small-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_small_train.zip)
-        - [4-small-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_small_val.zip)
-        - [4-small-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_small_test.zip)
+4. **[Dataset 4: Top Categories (filtered by women)](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4-all.zip)**
+    - **[4-small-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_small.zip)**:
+        - [4-small](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_small_unsupervised.zip)
+        - [4-small-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_small_train.zip)
+        - [4-small-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_small_val.zip)
+        - [4-small-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_small_test.zip)
 
-    - **[4-medium-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_medium.zip)**:
-        - [4-medium](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_medium_unsupervised.zip)
-        - [4-medium-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_medium_train.zip)
-        - [4-medium-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_medium_val.zip)
-        - [4-medium-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_medium_test.zip)
+    - **[4-medium-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_medium.zip)**:
+        - [4-medium](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_medium_unsupervised.zip)
+        - [4-medium-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_medium_train.zip)
+        - [4-medium-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_medium_val.zip)
+        - [4-medium-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_medium_test.zip)
 
-    - **[4-large-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_large.zip)**:
-        - [4-large](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_large_unsupervised.zip)
-        - [4-large-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_large_train.zip)
-        - [4-large-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_large_val.zip)
-        - [4-large-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/4_large_test.zip)
+    - **[4-large-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_large.zip)**:
+        - [4-large](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_large_unsupervised.zip)
+        - [4-large-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_large_train.zip)
+        - [4-large-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_large_val.zip)
+        - [4-large-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_large_test.zip)
 
-**[Download All in One](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0/all.zip)**
+**[Download All in One](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/all.zip)**
 
 ### Dataset Details
 
@@ -188,7 +220,7 @@ These datasets contain different sets of seed nodes, categorized by various huma
 
 ## Graph structure
 
-In the following you can see a sample of the graph format:
+In the following you can see a sample of the graph format( once again we highly recommend using our toolkit to load the):
 
 ```python
 import pickle
