@@ -220,7 +220,7 @@ These datasets contain different sets of seed nodes, categorized by various huma
 
 ## Graph structure
 
-In the following you can see a sample of the graph format( once again we highly recommend using our toolkit to load the):
+In the following you can see a sample of the graph format (we highly recommend using our toolkit to load the datasets):
 
 ```python
 import pickle
