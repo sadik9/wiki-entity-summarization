@@ -12,7 +12,7 @@ to connect the components. The end result is a heterogeneous graph with nodes an
 
 ## Loading the Datasets
 
-To load the dataset we have introduced a toolkit that can be used to download, load, work, and evaluate 48 
+To load the dataset, we have introduced a toolkit that can be used to download, load, work, and evaluate 48 
 Wiki-Entity-Summarization datasets. The toolkit is available as a Python package and can be installed using pip:
 
 ```bash
@@ -41,6 +41,15 @@ nodes = G.entities()
 
 Please refer to the [Wiki-Entity-Summarization-Toolkit](https://github.com/msorkhpar/wiki-entity-summarization-toolkit) 
 repository for more information.
+
+## Loading the Pre-processed Databases
+
+As described in [wiki-entity-summarization-preprocessor](https://github.com/msorkhpar/wiki-entity-summarization-preprocessor), we have imported en-wikidata items as a graph with their summaries into a Neo4j database using Wikipedia and Wikidata XML dump files. Additionally, all the other related metadata was imported into a Postgres database. 
+
+If you want to create your own dataset but do not want to run the pre-processor again, you can download and load the exported files from these two databases. Please refer to the release notes of the current version `1.0.0` (enwiki-2023-05-1 and wikidata-wiki-2023-05-1).
+    - [PostgreSQL-1.0.0 (wiki 2023-05-01)](https://github.com/msorkhpar/wiki-entity-summarization-preprocessor/releases/tag/PostgreSQL-1.0.0)
+    - [Neo4j-1.0.0 (wiki 2023-05-01)](https://github.com/msorkhpar/wiki-entity-summarization-preprocessor/releases/tag/Neo4j-1.0.0)
+
 
 ## Process Overview
 
