@@ -419,3 +419,45 @@ databases. Make sure you have loaded the data and run the databases properly.**
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+In the following, you can check other licenses that we used as external services, libraries, or software:
+1. Wikipedia:
+  - https://www.gnu.org/licenses/fdl-1.3.html
+  - https://creativecommons.org/licenses/by-sa/3.0/
+  - https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
+2. Wikidata:
+  - https://creativecommons.org/publicdomain/zero/1.0/
+  - https://creativecommons.org/licenses/by-sa/3.0/
+3. Python:
+  - https://docs.python.org/3/license.html#psf-license
+  - https://docs.python.org/3/license.html#bsd0
+  - https://docs.python.org/3/license.html#otherlicenses
+4. DistilBERT:
+  - https://github.com/RayWilliam46/FineTune-DistilBERT/blob/main/LICENSE
+5. Networkx:
+  - https://github.com/networkx/nx-guides/blob/main/LICENSE
+6. Postgres:
+  - https://opensource.org/license/postgresql
+7. Neo4j:
+  - https://www.gnu.org/licenses/quick-guide-gplv3.html
+8. Docker:
+  - https://github.com/moby/moby/blob/master/LICENSE
+9. PyTorch:
+  - https://github.com/intel/torch/blob/master/LICENSE.md
+10. Scikit-learn:
+  - https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
+11. Pandas:
+  - https://github.com/pandas-dev/pandas/blob/main/LICENSE
+12. Numpy:
+  - https://numpy.org/doc/stable/license.html
+13. Java-open:
+  - https://github.com/openjdk/jdk21/blob/master/LICENSE
+14. Spring framework
+  - https://github.com/spring-projects/spring-boot/blob/main/LICENSE.txt
+15. Other libraries:
+  - https://github.com/tatuylonen/wikitextprocessor/blob/main/LICENSE
+  - https://github.com/aaronsw/html2text/blob/master/COPYING
+  - https://github.com/earwig/mwparserfromhell/blob/main/LICENSE
+  - https://github.com/more-itertools/more-itertools/blob/master/LICENSE
+  - https://github.com/siznax/wptools/blob/master/LICENSE
+  - https://github.com/tqdm/tqdm/blob/master/LICENCE
