@@ -47,8 +47,9 @@ repository for more information.
 As described in [wiki-entity-summarization-preprocessor](https://github.com/msorkhpar/wiki-entity-summarization-preprocessor), we have imported en-wikidata items as a graph with their summaries into a Neo4j database using Wikipedia and Wikidata XML dump files. Additionally, all the other related metadata was imported into a Postgres database. 
 
 If you want to create your own dataset but do not want to run the pre-processor again, you can download and load the exported files from these two databases. Please refer to the release notes of the current version `1.0.0` (enwiki-2023-05-1 and wikidata-wiki-2023-05-1).
-    - [PostgreSQL-1.0.0 (wiki 2023-05-01)](https://github.com/msorkhpar/wiki-entity-summarization-preprocessor/releases/tag/PostgreSQL-1.0.0)
-    - [Neo4j-1.0.0 (wiki 2023-05-01)](https://github.com/msorkhpar/wiki-entity-summarization-preprocessor/releases/tag/Neo4j-1.0.0)
+
+  - [PostgreSQL-1.0.0 (wiki 2023-05-01)](https://github.com/msorkhpar/wiki-entity-summarization-preprocessor/releases/tag/PostgreSQL-1.0.0)
+  - [Neo4j-1.0.0 (wiki 2023-05-01)](https://github.com/msorkhpar/wiki-entity-summarization-preprocessor/releases/tag/Neo4j-1.0.0)
 
 
 ## Process Overview
@@ -452,7 +453,7 @@ In the following, you can check other licenses that we used as external services
   - https://numpy.org/doc/stable/license.html
 13. Java-open:
   - https://github.com/openjdk/jdk21/blob/master/LICENSE
-14. Spring framework
+14. Spring framework:
   - https://github.com/spring-projects/spring-boot/blob/main/LICENSE.txt
 15. Other libraries:
   - https://github.com/tatuylonen/wikitextprocessor/blob/main/LICENSE
