@@ -60,7 +60,7 @@ class ProcessManager:
 
         shuffled_graph: nx.MultiDiGraph = nx.MultiDiGraph()
         shuffled_graph.add_nodes_from(nodes)
-        for s,o, data in edges:
+        for s, o, data in edges:
             shuffled_graph.add_edge(s, o, key=data['predicate'], **data)
         return shuffled_graph
 

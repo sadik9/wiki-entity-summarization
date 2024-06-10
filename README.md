@@ -12,7 +12,9 @@ to connect the components. The end result is a heterogeneous graph with nodes an
 
 ## Loading the Datasets
 
-To load the dataset, we have introduced a toolkit that can be used to download, load, work, and evaluate 48 
+### Load Using `wikes-toolkit`
+
+To load the dataset, we have introduced a toolkit that can be used to download, load, work, and evaluate 48
 Wiki-Entity-Summarization datasets. The toolkit is available as a Python package and can be installed using pip:
 
 ```bash
@@ -39,18 +41,26 @@ nodes = G.entities()
 
 ```
 
-Please refer to the [Wiki-Entity-Summarization-Toolkit](https://github.com/msorkhpar/wiki-entity-summarization-toolkit) 
+Please refer to the [Wiki-Entity-Summarization-Toolkit](https://github.com/msorkhpar/wiki-entity-summarization-toolkit)
 repository for more information.
+
+### Using mlcroissant
+
+TBD
 
 ## Loading the Pre-processed Databases
 
-As described in [wiki-entity-summarization-preprocessor](https://github.com/msorkhpar/wiki-entity-summarization-preprocessor), we have imported en-wikidata items as a graph with their summaries into a Neo4j database using Wikipedia and Wikidata XML dump files. Additionally, all the other related metadata was imported into a Postgres database. 
+As described
+in [wiki-entity-summarization-preprocessor](https://github.com/msorkhpar/wiki-entity-summarization-preprocessor), we
+have imported en-wikidata items as a graph with their summaries into a Neo4j database using Wikipedia and Wikidata XML
+dump files. Additionally, all the other related metadata was imported into a Postgres database.
 
-If you want to create your own dataset but do not want to run the pre-processor again, you can download and load the exported files from these two databases. Please refer to the release notes of the current version `1.0.0` (enwiki-2023-05-1 and wikidata-wiki-2023-05-1).
+If you want to create your own dataset but do not want to run the pre-processor again, you can download and load the
+exported files from these two databases. Please refer to the release notes of the current version `1.0.0` (
+enwiki-2023-05-1 and wikidata-wiki-2023-05-1).
 
-  - [PostgreSQL-1.0.0 (wiki 2023-05-01)](https://github.com/msorkhpar/wiki-entity-summarization-preprocessor/releases/tag/PostgreSQL-1.0.0)
-  - [Neo4j-1.0.0 (wiki 2023-05-01)](https://github.com/msorkhpar/wiki-entity-summarization-preprocessor/releases/tag/Neo4j-1.0.0)
-
+- [PostgreSQL-1.0.0 (wiki 2023-05-01)](https://github.com/msorkhpar/wiki-entity-summarization-preprocessor/releases/tag/PostgreSQL-1.0.0)
+- [Neo4j-1.0.0 (wiki 2023-05-01)](https://github.com/msorkhpar/wiki-entity-summarization-preprocessor/releases/tag/Neo4j-1.0.0)
 
 ## Process Overview
 
@@ -79,85 +89,60 @@ If you want to create your own dataset but do not want to run the pre-processor 
 We have generated datasets using [A Brief History of Human Time project](https://medialab.github.io/bhht-datascape/).
 These datasets contain different sets of seed nodes, categorized by various human arts and professions.
 
-### Available Datasets
+### Available Pre-generated Datasets
 
-1. **[Dataset 1: Human Arts](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1-all.zip)**
-    - **[1-small-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_small.zip)**:
-        - [1-small](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_small_unsupervised.zip)
-        - [1-small-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_small_train.zip)
-        - [1-small-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_small_val.zip)
-        - [1-small-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_small_test.zip)
-
-    - **[1-medium-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_medium.zip)**:
-        - [1-medium](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_medium_unsupervised.zip)
-        - [1-medium-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_medium_train.zip)
-        - [1-medium-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_medium_val.zip)
-        - [1-medium-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_medium_test.zip)
-
-    - **[1-large-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large.zip)**:
-        - [1-large](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large_unsupervised.zip)
-        - [1-large-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large_train.zip)
-        - [1-large-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large_val.zip)
-        - [1-large-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large_test.zip)
-
-2. **[Dataset 2: Cinema](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2-all.zip)**
-    - **[2-small-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_small.zip)**:
-        - [2-small](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_small_unsupervised.zip)
-        - [2-small-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_small_train.zip)
-        - [2-small-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_small_val.zip)
-        - [2-small-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_small_test.zip)
-
-    - **[2-medium-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_medium.zip)**:
-        - [2-medium](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_medium_unsupervised.zip)
-        - [2-medium-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_medium_train.zip)
-        - [2-medium-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_medium_val.zip)
-        - [2-medium-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_medium_test.zip)
-
-    - **[2-large-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large.zip)**:
-        - [2-large](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large_unsupervised.zip)
-        - [2-large-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large_train.zip)
-        - [2-large-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large_val.zip)
-        - [2-large-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large_test.zip)
-
-3. **[Dataset 3: Top Categories (unfiltered)](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3-all.zip)**
-    - **[3-small-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_small.zip)**:
-        - [3-small](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_small_unsupervised.zip)
-        - [3-small-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_small_train.zip)
-        - [3-small-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_small_val.zip)
-        - [3-small-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_small_test.zip)
-
-    - **[3-medium-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_medium.zip)**:
-        - [3-medium](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_medium_unsupervised.zip)
-        - [3-medium-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_medium_train.zip)
-        - [3-medium-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_medium_val.zip)
-        - [3-medium-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_medium_test.zip)
-
-    - **[3-large-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large.zip)**:
-        - [3-large](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large_unsupervised.zip)
-        - [3-large-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large_train.zip)
-        - [3-large-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large_val.zip)
-        - [3-large-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large_test.zip)
-
-4. **[Dataset 4: Top Categories (filtered by women)](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4-all.zip)**
-    - **[4-small-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_small.zip)**:
-        - [4-small](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_small_unsupervised.zip)
-        - [4-small-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_small_train.zip)
-        - [4-small-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_small_val.zip)
-        - [4-small-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_small_test.zip)
-
-    - **[4-medium-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_medium.zip)**:
-        - [4-medium](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_medium_unsupervised.zip)
-        - [4-medium-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_medium_train.zip)
-        - [4-medium-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_medium_val.zip)
-        - [4-medium-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_medium_test.zip)
-
-    - **[4-large-all](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_large.zip)**:
-        - [4-large](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_large_unsupervised.zip)
-        - [4-large-train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_large_train.zip)
-        - [4-large-val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_large_val.zip)
-        - [4-large-test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_large_test.zip)
-
-**[Download All in One](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/all.zip)**
+1. **WikiLitArt (first):**
+    - small [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_small_full.zip),
+      [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_small_train.zip),
+      [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_small_val.zip),
+      [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_small_test.zip)
+    - medium [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_medium_full.zip),
+      [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_medium_train.zip),
+      [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_medium_val.zip),
+      [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_medium_test.zip)
+    - large [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large.zip),
+      [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large_train.zip),
+      [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large_val.zip),
+      [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large_test.zip)
+2. **WikiCinema (second):**
+    - small [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_small_full.zip),
+      [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_small_train.zip),
+      [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_small_val.zip),
+      [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_small_test.zip)
+    - medium [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_medium_full.zip),
+      [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_medium_train.zip),
+      [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_medium_val.zip),
+      [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_medium_test.zip)
+    - large [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large.zip),
+      [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large_train.zip),
+      [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large_val.zip),
+      [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large_test.zip)
+3. **WikiPro (third):**
+    - small [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_small_full.zip),
+      [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_small_train.zip),
+      [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_small_val.zip),
+      [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_small_test.zip)
+    - medium [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_medium_full.zip),
+      [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_medium_train.zip),
+      [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_medium_val.zip),
+      [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_medium_test.zip)
+    - large [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large.zip),
+      [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large_train.zip),
+      [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large_val.zip),
+      [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large_test.zip)
+4. **WikiProFem (forth):**
+    - small [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_small_full.zip),
+      [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_small_train.zip),
+      [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_small_val.zip),
+      [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_small_test.zip)
+    - medium [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_medium_full.zip),
+      [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_medium_train.zip),
+      [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_medium_val.zip),
+      [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_medium_test.zip)
+    - large [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_large.zip),
+      [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_large_train.zip),
+      [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_large_val.zip),
+      [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_large_test.zip)
 
 ### Dataset Details
 
@@ -228,136 +213,174 @@ These datasets contain different sets of seed nodes, categorized by various huma
 | Max random walk number-large  | 1800  |
 | Bridges number                | 5     |
 
-## Graph structure
+## Graph Structure
 
 In the following you can see a sample of the graph format (we highly recommend using our toolkit to load the datasets):
 
-```python
-import pickle
-import networkx as nx
+### CSV Format
 
-with open('2.pkl', 'rb') as f:
-    G: nx.MultiDiGraph = pickle.load(f)
+After unzipping `{version}_{size}_{datasettype}.zip` file, you will find the following CSV files:
 
-node_iter = iter(G.nodes(data=True))
-outedge_iter = iter(G.out_edges(data=True))
-inedge_iter = iter(G.in_edges(data=True))
+`{version}_{size}_{datasettype}__entities.csv` contains entities. An entity is a Wikidata item (node) in our
+dataset.
 
-print(next(node_iter))
-"""
-('Q43416', data = {
-    'is_root': True,
-    'category': 'actor',
-    'wikidata_label': 'Keanu Reeves',
-    'wikidata_desc': 'Canadian actor (born 1964)',
-    'wikipedia_title': 'Keanu_Reeves',
-    'wikipedia_id': 16603
-})
-"""
+| Field           | Description                          | datatype |
+|-----------------|--------------------------------------|----------| 
+| id              | incremental integer starting by zero | int      |
+| entity          | Wikidata qid (`Qdddd`)               | string   |
+| wikidata_label  | Wikidata label (nullable)            | string   |
+| wikidata_desc   | Wikidata description (nullable)      | string   |
+| wikipedia_title | Wikipedia title (nullable)           | string   |
+| wikipedia_id    | Wikipedia page id (nullable)         | long     |
 
-print(next(node_iter))
-"""
-('Q3820', data = {
-    'wikidata_label': 'Beirut',
-    'wikidata_desc': 'capital and largest city of Lebanon',
-    'wikipedia_title': 'Beirut',
-    'wikipedia_id': 37428
-})
-"""
+`{version}_{size}_{datasettype}__root_entities.csv` contains root entities. A root entity is a seed node
+described previously.
 
-print(next(node_iter))
-"""
-('Q639669', data = {
-    'wikidata_label': 'musician',
-    'wikidata_desc': 'person who composes, conducts or performs music',
-    'wikipedia_title': 'Musician',
-    'wikipedia_id': 38284
-})
-"""
+| Field    | Description                                              | datatype |
+|----------|----------------------------------------------------------|----------|
+| entity   | id key in `{version}_{size}_{datasettype}__entities.csv` | int      |
+| category | category                                                 | string   |
 
-print(next(node_iter))
-"""
-('Q219150', data = {
-    'wikidata_label': 'Constantine',
-    'wikidata_desc': '2005 film directed by Francis Lawrence',
-    'wikipedia_title': 'Constantine_(film)',
-    'wikipedia_id': 1210303
-})
-"""
+`{version}_{size}_{datasettype}__predicates.csv` contains predicates. A predicate is a Wikidata property or a describing
+a connection.
 
-print(next(outedge_iter))
-"""
-('Q43416', 'Q3820', data = {
-    'predicate': 'P19',
-    'summary_for': 'Q43416',
-    'predicate_label': 'place of birth',
-    'predicate_desc': 'location where the subject was born',
- })  
-"""
+| Field           | Description                              | datatype |
+|-----------------|------------------------------------------|----------| 
+| id              | incremental integer starting by zero     | int      |
+| predicate       | Wikidata Property id (`Pdddd`)           | string   |
+| predicate_label | Wikidata Property label (nullable)       | string   |
+| predicate_desc  | Wikidata Property description (nullable) | string   |
 
-print(next(outedge_iter))
-"""
-('Q43416', 'Q639669', data = {
-    'predicate': 'P106',
-    'predicate_label': 'occupation',
-    'predicate_desc': 'occupation of a person; see also "field of work" (Property:P101), "position held" (Property:P39)',
- }) 
-"""
+`{version}_{size}_{datasettype}__triples.csv` contains triples. A triple is an edge between two entities with a
+predicate.
 
-print(next(inedge_iter))
-"""
-('Q219150', 'Q43416', data = {
-    'predicate': 'P161',
-    'summary_for': 'Q43416',
-    'predicate_label': 'cast member',
-    'predicate_desc': 'actor in the subject production [use "character role" (P453) and/or "name of the character role" (P4633) as qualifiers] [use "voice actor" (P725) for voice-only role]',
- })  
-"""
+| Field     | Description                                              | datatype |
+|-----------|----------------------------------------------------------|----------| 
+| subject   | id key in `{version}_{size}_{datasettype}__entities.csv` | int      |
+| predicate | Wikidata Property id (`Pdddd`)                           | int      |
+| object    | id key in `{version}_{size}_{datasettype}__entities.csv` | int      |
+
+`{version}_{size}_{datasettype}__ground_truth.csv` contains ground truth triples. A ground truth triple is an edge that
+is marked as a summary for a root entity.
+
+| Field       | Description                                                   | datatype |
+|-------------|---------------------------------------------------------------|----------| 
+| root_entity | entity in `{version}_{size}_{datasettype}__root_entities.csv` | int      |
+| subject     | id key in `{version}_{size}_{datasettype}__entities.csv`      | int      |
+| predicate   | Wikidata Property id (`Pdddd`)                                | int      |
+| object      | id key in `{version}_{size}_{datasettype}__entities.csv`      | int      |
+
+**Note: for this file one of the columns `subject` or `object` is equal to the `root_entity`.**
+
+### Example of CSV Files
+
+```csv
+# entities.csv
+id,entity,wikidata_label,wikidata_desc,wikipedia_title,wikipedia_id
+0,Q43416,Keanu Reeves,Canadian actor (born 1964),Keanu_Reeves,16603
+1,Q3820,Beirut,capital and largest city of Lebanon,Beirut,37428
+2,Q639669,musician,person who composes, conducts or performs music,Musician,38284
+3,Q219150,Constantine,2005 film directed by Francis Lawrence,Constantine_(film),1210303
 ```
 
-## Output File formats
+```csv
+# root_entities.csv
+entity,category
+0,Q43416,actor
+```
 
-In this dataset we have tried to provide the output in different formats to make it easier for the users to use them in
-their projects.
-We suggest using [NewtorkX](https://networkx.org/) library to load the graph object and use it in your project if you
-use Python programming
-language. In case you want to load the graph in other programming languages, you can use
-our [GraphML](http://graphml.graphdrawing.org/) format.
+```csv
+# predicates.csv
+id,predicate,predicate_label,predicate_desc
+0,P19,place of birth,location where the subject was born
+1,P106,occupation,occupation of a person; see also "field of work" (Property:P101), "position held" (Property:P39)
+2,P161,cast member,actor in the subject production [use "character role" (P453) and/or "name of the character role" (P4633) as qualifiers] [use "voice actor" (P725) for voice-only role]
+```
 
-## SQLite Meta db files
+```csv
+# triples.csv
+subject,predicate,object
+0,0,1
+0,1,2
+3,2,0
+```
 
-Metadata info including labels, descriptions, titles, and predicates.
+```csv
+# ground_truth.csv
+root_entity,subject,predicate,object
+0,0,0,1
+3,3,2,0
+```
 
-- `root_entities` table:
+### GraphML Example
 
-| column name       | description                                   |
-|-------------------|-----------------------------------------------|
-| qid               | Wikidata id                                   |
-| wikipedia_id      | Wikipedia id (nullable)                       |
-| wikipedia_title   | Wikipedia title (nullable)                    |
-| wikidata_label    | Wikidata label info (nullable)                |
-| wikidata_desc     | Wikidata description info (nullable)          |
-| category          | Root category                                 |
-| summaries_counter | Number of summaries for the entity            |
-| degree            | Degree of the node in Wikidata original graph |
+The same graph can be represented in GraphML format:
 
-- `entities` table:
-
-| column name     | description                          |
-|-----------------|--------------------------------------|
-| qid             | Wikidata id                          |
-| wikipedia_id    | Wikipedia id (nullable)              |
-| wikipedia_title | Wikipedia title (nullable)           |
-| wikidata_label  | Wikidata label info (nullable)       |
-| wikidata_desc   | Wikidata description info (nullable) |
-
-- `predicates` table:
-
-| column name    | description                    | 
-|----------------|--------------------------------|
-| property_id    | Wikidata predicate id          |
-| property_label | Wikidata predicate label       |
-| description    | Wikidata predicate description |
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+    <key id="d9" for="edge" attr.name="summary_for" attr.type="string"/>
+    <key id="d8" for="edge" attr.name="predicate_desc" attr.type="string"/>
+    <key id="d7" for="edge" attr.name="predicate_label" attr.type="string"/>
+    <key id="d6" for="edge" attr.name="predicate" attr.type="string"/>
+    <key id="d5" for="node" attr.name="category" attr.type="string"/>
+    <key id="d4" for="node" attr.name="is_root" attr.type="boolean"/>
+    <key id="d3" for="node" attr.name="wikidata_desc" attr.type="string"/>
+    <key id="d2" for="node" attr.name="wikipedia_title" attr.type="string"/>
+    <key id="d1" for="node" attr.name="wikipedia_id" attr.type="long"/>
+    <key id="d0" for="node" attr.name="wikidata_label" attr.type="string"/>
+    <graph edgedefault="directed">
+        <node id="Q43416">
+            <data key="d0">Keanu Reeves</data>
+            <data key="d1">16603</data>
+            <data key="d2">Keanu_Reeves</data>
+            <data key="d3">Canadian actor (born 1964)</data>
+            <data key="d4">True</data>
+            <data key="d5">actor</data>
+        </node>
+        <node id="Q3820">
+            <data key="d0">Beirut</data>
+            <data key="d1">37428</data>
+            <data key="d2">Beirut</data>
+            <data key="d3">capital and largest city of Lebanon</data>
+        </node>
+        <node id="Q639669">
+            <data key="d0">musician</data>
+            <data key="d1">38284</data>
+            <data key="d2">Musician</data>
+            <data key="d3">person who composes, conducts or performs music</data>
+        </node>
+        <node id="Q219150">
+            <data key="d0">Constantine</data>
+            <data key="d1">1210303</data>
+            <data key="d2">Constantine_(film)</data>
+            <data key="d3">2005 film directed by Francis Lawrence</data>
+        </node>
+        <edge source="Q43416" target="Q3820" id="P19">
+            <data key="d6">P19</data>
+            <data key="d7">place of birth</data>
+            <data key="d8">location where the subject was born</data>
+            <data key="d9">Q43416</data>
+        </edge>
+        <edge source="Q43416" target="Q639669" id="P106">
+            <data key="d6">P106</data>
+            <data key="d7">occupation</data>
+            <data key="d8">occupation of a person; see also "field of work" (Property:P101), "position held"
+                (Property:P39)
+            </data>
+        </edge>
+        <edge source="Q219150" target="Q43416" id="P106">
+            <data key="d6">P161</data>
+            <data key="d7">cast member</data>
+            <data key="d8">actor in the subject production [use "character role" (P453) and/or "name of the character
+                role" (P4633) as qualifiers] [use "voice actor" (P725) for voice-only role]
+            </data>
+            <data key="d9">Q43416</data>
+        </edge>
+    </graph>
+</graphml>
+```
 
 ## Usage
 
@@ -422,43 +445,73 @@ databases. Make sure you have loaded the data and run the databases properly.**
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 In the following, you can check other licenses that we used as external services, libraries, or software:
+
 1. Wikipedia:
-  - https://www.gnu.org/licenses/fdl-1.3.html
-  - https://creativecommons.org/licenses/by-sa/3.0/
-  - https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
+
+- https://www.gnu.org/licenses/fdl-1.3.html
+- https://creativecommons.org/licenses/by-sa/3.0/
+- https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
+
 2. Wikidata:
-  - https://creativecommons.org/publicdomain/zero/1.0/
-  - https://creativecommons.org/licenses/by-sa/3.0/
+
+- https://creativecommons.org/publicdomain/zero/1.0/
+- https://creativecommons.org/licenses/by-sa/3.0/
+
 3. Python:
-  - https://docs.python.org/3/license.html#psf-license
-  - https://docs.python.org/3/license.html#bsd0
-  - https://docs.python.org/3/license.html#otherlicenses
+
+- https://docs.python.org/3/license.html#psf-license
+- https://docs.python.org/3/license.html#bsd0
+- https://docs.python.org/3/license.html#otherlicenses
+
 4. DistilBERT:
-  - https://github.com/RayWilliam46/FineTune-DistilBERT/blob/main/LICENSE
+
+- https://github.com/RayWilliam46/FineTune-DistilBERT/blob/main/LICENSE
+
 5. Networkx:
-  - https://github.com/networkx/nx-guides/blob/main/LICENSE
+
+- https://github.com/networkx/nx-guides/blob/main/LICENSE
+
 6. Postgres:
-  - https://opensource.org/license/postgresql
+
+- https://opensource.org/license/postgresql
+
 7. Neo4j:
-  - https://www.gnu.org/licenses/quick-guide-gplv3.html
+
+- https://www.gnu.org/licenses/quick-guide-gplv3.html
+
 8. Docker:
-  - https://github.com/moby/moby/blob/master/LICENSE
+
+- https://github.com/moby/moby/blob/master/LICENSE
+
 9. PyTorch:
-  - https://github.com/intel/torch/blob/master/LICENSE.md
+
+- https://github.com/intel/torch/blob/master/LICENSE.md
+
 10. Scikit-learn:
-  - https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
+
+- https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
+
 11. Pandas:
-  - https://github.com/pandas-dev/pandas/blob/main/LICENSE
+
+- https://github.com/pandas-dev/pandas/blob/main/LICENSE
+
 12. Numpy:
-  - https://numpy.org/doc/stable/license.html
+
+- https://numpy.org/doc/stable/license.html
+
 13. Java-open:
-  - https://github.com/openjdk/jdk21/blob/master/LICENSE
+
+- https://github.com/openjdk/jdk21/blob/master/LICENSE
+
 14. Spring framework:
-  - https://github.com/spring-projects/spring-boot/blob/main/LICENSE.txt
+
+- https://github.com/spring-projects/spring-boot/blob/main/LICENSE.txt
+
 15. Other libraries:
-  - https://github.com/tatuylonen/wikitextprocessor/blob/main/LICENSE
-  - https://github.com/aaronsw/html2text/blob/master/COPYING
-  - https://github.com/earwig/mwparserfromhell/blob/main/LICENSE
-  - https://github.com/more-itertools/more-itertools/blob/master/LICENSE
-  - https://github.com/siznax/wptools/blob/master/LICENSE
-  - https://github.com/tqdm/tqdm/blob/master/LICENCE
+
+- https://github.com/tatuylonen/wikitextprocessor/blob/main/LICENSE
+- https://github.com/aaronsw/html2text/blob/master/COPYING
+- https://github.com/earwig/mwparserfromhell/blob/main/LICENSE
+- https://github.com/more-itertools/more-itertools/blob/master/LICENSE
+- https://github.com/siznax/wptools/blob/master/LICENSE
+- https://github.com/tqdm/tqdm/blob/master/LICENCE
