@@ -233,7 +233,7 @@ dataset.
 | wikipedia_title | Wikipedia title (nullable)           | string   |
 | wikipedia_id    | Wikipedia page id (nullable)         | long     |
 
-`{variant_index}_{size}_{datasettype}__root_entities.csv` contains root entities. A root entity is a seed node
+`{variant_index}_{size}_{dataset_type}__root_entities.csv` contains root entities. A root entity is a seed node
 described previously.
 
 | Field    | Description                                                     | datatype |
@@ -241,7 +241,7 @@ described previously.
 | entity   | id key in `{variant_index}_{size}_{dataset_type}__entities.csv` | int      |
 | category | category                                                        | string   |
 
-`{variant_index}_{size}_{datasettype}__predicates.csv` contains predicates. A predicate is a Wikidata property or a
+`{variant_index}_{size}_{dataset_type}__predicates.csv` contains predicates. A predicate is a Wikidata property or a
 describing
 a connection.
 
@@ -252,7 +252,7 @@ a connection.
 | predicate_label | Wikidata Property label (nullable)       | string   |
 | predicate_desc  | Wikidata Property description (nullable) | string   |
 
-`{variant_index}_{size}_{datasettype}__triples.csv` contains triples. A triple is an edge between two entities with a
+`{variant_index}_{size}_{dataset_type}__triples.csv` contains triples. A triple is an edge between two entities with a
 predicate.
 
 | Field     | Description                                                       | datatype |
