@@ -386,7 +386,7 @@ The same graph can be represented in GraphML format:
 
 ### Generate a New Dataset
 
-To get started with this project, first fork this project and install the necessary
+To get started with this project, first clone this repository and install the necessary
 dependencies using Poetry.
 
 ```bash
