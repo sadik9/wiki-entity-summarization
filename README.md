@@ -91,7 +91,7 @@ These datasets contain different sets of seed nodes, categorized by various huma
 
 ### Available Pre-generated Datasets
 
-1. **WikiLitArt (first):**
+1. **WikiLitArt (first variant):**
     - small [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_small_full.zip),
       [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_small_train.zip),
       [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_small_val.zip),
@@ -104,7 +104,7 @@ These datasets contain different sets of seed nodes, categorized by various huma
       [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large_train.zip),
       [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large_val.zip),
       [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large_test.zip)
-2. **WikiCinema (second):**
+2. **WikiCinema (second variant):**
     - small [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_small_full.zip),
       [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_small_train.zip),
       [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_small_val.zip),
@@ -117,7 +117,7 @@ These datasets contain different sets of seed nodes, categorized by various huma
       [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large_train.zip),
       [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large_val.zip),
       [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large_test.zip)
-3. **WikiPro (third):**
+3. **WikiPro (third variant):**
     - small [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_small_full.zip),
       [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_small_train.zip),
       [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_small_val.zip),
@@ -130,7 +130,7 @@ These datasets contain different sets of seed nodes, categorized by various huma
       [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large_train.zip),
       [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large_val.zip),
       [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large_test.zip)
-4. **WikiProFem (forth):**
+4. **WikiProFem (forth variant):**
     - small [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_small_full.zip),
       [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_small_train.zip),
       [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_small_val.zip),
@@ -146,56 +146,56 @@ These datasets contain different sets of seed nodes, categorized by various huma
 
 ### Dataset Details
 
-| dataset        | #roots | #smmaries | #nodes | #edges | #labels | roots category distribution                                                                                                                                  | Running Time(sec) |
-|----------------|--------|-----------|--------|--------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|
-| 1_small        | 494    | 10416     | 85346  | 136950 | 547     | actor=150<br/> composer=35<br/> film=41<br/> novelist=24<br/> painter=59<br/> poet=39<br/> screenwriter=17<br/> singer=72<br/> writer=57                     | 91.934            |
-| 1_small_train  | 346    | 7234      | 61885  | 96497  | 508     | actor=105<br/> composer=24<br/> film=29<br/> novelist=17<br/> painter=42<br/> poet=27<br/> screenwriter=12<br/> singer=50<br/> writer=40                     | 66.023            |
-| 1_small_val    | 74     | 1572      | 14763  | 20795  | 340     | actor=23<br/> composer=5<br/> film=6<br/> novelist=4<br/> painter=9<br/> poet=6<br/> screenwriter=2<br/> singer=11<br/> writer=8                             | 14.364            |
-| 1_small_test   | 74     | 1626      | 15861  | 22029  | 350     | actor=22<br/> composer=6<br/> film=6<br/> novelist=3<br/> painter=8<br/> poet=6<br/> screenwriter=3<br/> singer=11<br/> writer=9                             | 14.6              |
-| 1_medium       | 494    | 10416     | 128061 | 220263 | 604     | actor=150<br/> composer=35<br/> film=41<br/> novelist=24<br/> painter=59<br/> poet=39<br/> screenwriter=17<br/> singer=72<br/> writer=57                     | 155.368           |
-| 1_medium_train | 346    | 7234      | 93251  | 155667 | 566     | actor=105<br/> composer=24<br/> film=29<br/> novelist=17<br/> painter=42<br/> poet=27<br/> screenwriter=12<br/> singer=50<br/> writer=40                     | 111.636           |
-| 1_medium_val   | 74     | 1572      | 22214  | 33547  | 375     | actor=23<br/> composer=5<br/> film=6<br/> novelist=4<br/> painter=9<br/> poet=6<br/> screenwriter=2<br/> singer=11<br/> writer=8                             | 22.957            |
-| 1_medium_test  | 74     | 1626      | 24130  | 35980  | 394     | actor=22<br/> composer=6<br/> film=6<br/> novelist=3<br/> painter=8<br/> poet=6<br/> screenwriter=3<br/> singer=11<br/> writer=9                             | 26.187            |
-| 1_large        | 494    | 10416     | 239491 | 466905 | 703     | actor=150<br/> composer=35<br/> film=41<br/> novelist=24<br/> painter=59<br/> poet=39<br/> screenwriter=17<br/> singer=72<br/> writer=57                     | 353.113           |
-| 1_large_train  | 346    | 7234      | 176057 | 332279 | 661     | actor=105<br/> composer=24<br/> film=29<br/> novelist=17<br/> painter=42<br/> poet=27<br/> screenwriter=12<br/> singer=50<br/> writer=40                     | 244.544           |
-| 1_large_val    | 74     | 1572      | 42745  | 71734  | 446     | actor=23<br/> composer=5<br/> film=6<br/> novelist=4<br/> painter=9<br/> poet=6<br/> screenwriter=2<br/> singer=11<br/> writer=8                             | 57.263            |
-| 1_large_test   | 74     | 1626      | 46890  | 77931  | 493     | actor=22<br/> composer=6<br/> film=6<br/> novelist=3<br/> painter=8<br/> poet=6<br/> screenwriter=3<br/> singer=11<br/> writer=9                             | 60.466            |
-| 2_small        | 493    | 11750     | 70753  | 126915 | 469     | actor=405<br/> film=88                                                                                                                                       | 118.014           |
-| 2_small_train  | 345    | 8374      | 52712  | 89306  | 437     | actor=284<br/> film=61                                                                                                                                       | 84.364            |
-| 2_small_val    | 73     | 1650      | 13362  | 19280  | 305     | actor=59<br/> film=14                                                                                                                                        | 18.651            |
-| 2_small_test   | 75     | 1744      | 14777  | 21567  | 313     | actor=62<br/> film=13                                                                                                                                        | 19.851            |
-| 2_medium       | 493    | 11750     | 101529 | 196061 | 541     | actor=405<br/> film=88                                                                                                                                       | 196.413           |
-| 2_medium_train | 345    | 8374      | 75900  | 138897 | 491     | actor=284<br/> film=61                                                                                                                                       | 142.091           |
-| 2_medium_val   | 73     | 1650      | 19674  | 30152  | 344     | actor=59<br/> film=14                                                                                                                                        | 31.722            |
-| 2_medium_test  | 75     | 1744      | 22102  | 34499  | 342     | actor=62<br/> film=13                                                                                                                                        | 33.674            |
-| 2_large        | 493    | 11750     | 185098 | 397546 | 614     | actor=405<br/> film=88                                                                                                                                       | 475.679           |
-| 2_large_train  | 345    | 8374      | 139598 | 284417 | 575     | actor=284<br/> film=61                                                                                                                                       | 333.148           |
-| 2_large_val    | 73     | 1650      | 37352  | 63744  | 412     | actor=59<br/> film=14                                                                                                                                        | 68.62             |
-| 2_large_test   | 75     | 1744      | 43238  | 74205  | 426     | actor=62<br/> film=13                                                                                                                                        | 87.07             |
-| 3_small        | 493    | 9853      | 79825  | 125912 | 616     | actor=58<br/> football=156<br/> journalist=14<br/> lawyer=16<br/> painter=23<br/> player=25<br/> politician=125<br/> singer=27<br/> sport=21<br/> writer=28  | 126.119           |
-| 3_small_train  | 345    | 6832      | 57529  | 87768  | 575     | actor=41<br/> football=109<br/> journalist=10<br/> lawyer=11<br/> painter=16<br/> player=17<br/> politician=87<br/> singer=19<br/> sport=15<br/> writer=20   | 89.874            |
-| 3_small_val    | 74     | 1548      | 15769  | 21351  | 405     | actor=9<br/> football=23<br/> journalist=2<br/> lawyer=3<br/> painter=3<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 21.021            |
-| 3_small_test   | 74     | 1484      | 15657  | 21145  | 384     | actor=8<br/> football=24<br/> journalist=2<br/> lawyer=2<br/> painter=4<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 21.743            |
-| 3_medium       | 493    | 9853      | 119305 | 198663 | 670     | actor=58<br/> football=156<br/> journalist=14<br/> lawyer=16<br/> painter=23<br/> player=25<br/> politician=125<br/> singer=27<br/> sport=21<br/> writer=28  | 208.157           |
-| 3_medium_train | 345    | 6832      | 86434  | 138676 | 633     | actor=41<br/> football=109<br/> journalist=10<br/> lawyer=11<br/> painter=16<br/> player=17<br/> politician=87<br/> singer=19<br/> sport=15<br/> writer=20   | 141.563           |
-| 3_medium_val   | 74     | 1548      | 24230  | 34636  | 463     | actor=9<br/> football=23<br/> journalist=2<br/> lawyer=3<br/> painter=3<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 36.045            |
-| 3_medium_test  | 74     | 1484      | 24117  | 34157  | 462     | actor=8<br/> football=24<br/> journalist=2<br/> lawyer=2<br/> painter=4<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 36.967            |
-| 3_large        | 493    | 9853      | 230442 | 412766 | 769     | actor=58<br/> football=156<br/> journalist=14<br/> lawyer=16<br/> painter=23<br/> player=25<br/> politician=125<br/> singer=27<br/> sport=21<br/> writer=28  | 489.409           |
-| 3_large_train  | 345    | 6832      | 166685 | 290069 | 725     | actor=41<br/> football=109<br/> journalist=10<br/> lawyer=11<br/> painter=16<br/> player=17<br/> politician=87<br/> singer=19<br/> sport=15<br/> writer=20   | 334.864           |
-| 3_large_val    | 74     | 1548      | 48205  | 74387  | 549     | actor=9<br/> football=23<br/> journalist=2<br/> lawyer=3<br/> painter=3<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 84.089            |
-| 3_large_test   | 74     | 1484      | 47981  | 72845  | 546     | actor=8<br/> football=24<br/> journalist=2<br/> lawyer=2<br/> painter=4<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 92.545            |
-| 4_small        | 468    | 8338      | 79926  | 123193 | 571     | actor=141<br/> athletic=25<br/> football=24<br/> journalist=16<br/> painter=16<br/> player=32<br/> politician=81<br/> singer=69<br/> sport=18<br/> writer=46 | 177.63            |
-| 4_small_train  | 330    | 5587      | 58329  | 87492  | 521     | actor=98<br/> athletic=18<br/> football=17<br/> journalist=9<br/> painter=13<br/> player=22<br/> politician=57<br/> singer=48<br/> sport=14<br/> writer=34   | 127.614           |
-| 4_small_val    | 68     | 1367      | 14148  | 19360  | 344     | actor=21<br/> athletic=4<br/> football=3<br/> journalist=4<br/> painter=1<br/> player=5<br/> politician=13<br/> singer=11<br/> sport=1<br/> writer=5         | 29.081            |
-| 4_small_test   | 70     | 1387      | 13642  | 18567  | 360     | actor=22<br/> athletic=3<br/> football=4<br/> journalist=3<br/> painter=2<br/> player=5<br/> politician=11<br/> singer=10<br/> sport=3<br/> writer=7         | 27.466            |
-| 4_medium       | 468    | 8338      | 122728 | 196838 | 631     | actor=141<br/> athletic=25<br/> football=24<br/> journalist=16<br/> painter=16<br/> player=32<br/> politician=81<br/> singer=69<br/> sport=18<br/> writer=46 | 301.718           |
-| 4_medium_train | 330    | 5587      | 89922  | 140505 | 600     | actor=98<br/> athletic=18<br/> football=17<br/> journalist=9<br/> painter=13<br/> player=22<br/> politician=57<br/> singer=48<br/> sport=14<br/> writer=34   | 217.699           |
-| 4_medium_val   | 68     | 1367      | 21978  | 31230  | 409     | actor=21<br/> athletic=4<br/> football=3<br/> journalist=4<br/> painter=1<br/> player=5<br/> politician=13<br/> singer=11<br/> sport=1<br/> writer=5         | 46.793            |
-| 4_medium_test  | 70     | 1387      | 21305  | 29919  | 394     | actor=22<br/> athletic=3<br/> football=4<br/> journalist=3<br/> painter=2<br/> player=5<br/> politician=11<br/> singer=10<br/> sport=3<br/> writer=7         | 46.317            |
-| 4_large        | 468    | 8338      | 248012 | 413895 | 722     | actor=141<br/> athletic=25<br/> football=24<br/> journalist=16<br/> painter=16<br/> player=32<br/> politician=81<br/> singer=69<br/> sport=18<br/> writer=46 | 768.99            |
-| 4_large_train  | 330    | 5587      | 183710 | 297686 | 676     | actor=98<br/> athletic=18<br/> football=17<br/> journalist=9<br/> painter=13<br/> player=22<br/> politician=57<br/> singer=48<br/> sport=14<br/> writer=34   | 544.893           |
-| 4_large_val    | 68     | 1367      | 46018  | 67193  | 492     | actor=21<br/> athletic=4<br/> football=3<br/> journalist=4<br/> painter=1<br/> player=5<br/> politician=13<br/> singer=11<br/> sport=1<br/> writer=5         | 116.758           |
-| 4_large_test   | 70     | 1387      | 44193  | 63563  | 472     | actor=22<br/> athletic=3<br/> football=4<br/> journalist=3<br/> painter=2<br/> player=5<br/> politician=11<br/> singer=10<br/> sport=3<br/> writer=7         | 118.524           |
+| dataset                 | #roots | #smmaries | #nodes | #edges | #labels | roots category distribution                                                                                                                                  | Running Time(sec) |
+|-------------------------|--------|-----------|--------|--------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|
+| WikiLitArt-small-full   | 494    | 10416     | 85346  | 136950 | 547     | actor=150<br/> composer=35<br/> film=41<br/> novelist=24<br/> painter=59<br/> poet=39<br/> screenwriter=17<br/> singer=72<br/> writer=57                     | 91.934            |
+| WikiLitArt-small-train  | 346    | 7234      | 61885  | 96497  | 508     | actor=105<br/> composer=24<br/> film=29<br/> novelist=17<br/> painter=42<br/> poet=27<br/> screenwriter=12<br/> singer=50<br/> writer=40                     | 66.023            |
+| WikiLitArt-small-val    | 74     | 1572      | 14763  | 20795  | 340     | actor=23<br/> composer=5<br/> film=6<br/> novelist=4<br/> painter=9<br/> poet=6<br/> screenwriter=2<br/> singer=11<br/> writer=8                             | 14.364            |
+| WikiLitArt-small-test   | 74     | 1626      | 15861  | 22029  | 350     | actor=22<br/> composer=6<br/> film=6<br/> novelist=3<br/> painter=8<br/> poet=6<br/> screenwriter=3<br/> singer=11<br/> writer=9                             | 14.6              |
+| WikiLitArt-medium-full  | 494    | 10416     | 128061 | 220263 | 604     | actor=150<br/> composer=35<br/> film=41<br/> novelist=24<br/> painter=59<br/> poet=39<br/> screenwriter=17<br/> singer=72<br/> writer=57                     | 155.368           |
+| WikiLitArt-medium-train | 346    | 7234      | 93251  | 155667 | 566     | actor=105<br/> composer=24<br/> film=29<br/> novelist=17<br/> painter=42<br/> poet=27<br/> screenwriter=12<br/> singer=50<br/> writer=40                     | 111.636           |
+| WikiLitArt-medium-val   | 74     | 1572      | 22214  | 33547  | 375     | actor=23<br/> composer=5<br/> film=6<br/> novelist=4<br/> painter=9<br/> poet=6<br/> screenwriter=2<br/> singer=11<br/> writer=8                             | 22.957            |
+| WikiLitArt-medium-test  | 74     | 1626      | 24130  | 35980  | 394     | actor=22<br/> composer=6<br/> film=6<br/> novelist=3<br/> painter=8<br/> poet=6<br/> screenwriter=3<br/> singer=11<br/> writer=9                             | 26.187            |
+| WikiLitArt-large-full   | 494    | 10416     | 239491 | 466905 | 703     | actor=150<br/> composer=35<br/> film=41<br/> novelist=24<br/> painter=59<br/> poet=39<br/> screenwriter=17<br/> singer=72<br/> writer=57                     | 353.113           |
+| WikiLitArt-large-train  | 346    | 7234      | 176057 | 332279 | 661     | actor=105<br/> composer=24<br/> film=29<br/> novelist=17<br/> painter=42<br/> poet=27<br/> screenwriter=12<br/> singer=50<br/> writer=40                     | 244.544           |
+| WikiLitArt-large-val    | 74     | 1572      | 42745  | 71734  | 446     | actor=23<br/> composer=5<br/> film=6<br/> novelist=4<br/> painter=9<br/> poet=6<br/> screenwriter=2<br/> singer=11<br/> writer=8                             | 57.263            |
+| WikiLitArt-large-test   | 74     | 1626      | 46890  | 77931  | 493     | actor=22<br/> composer=6<br/> film=6<br/> novelist=3<br/> painter=8<br/> poet=6<br/> screenwriter=3<br/> singer=11<br/> writer=9                             | 60.466            |
+| WikiCinema-small-full   | 493    | 11750     | 70753  | 126915 | 469     | actor=405<br/> film=88                                                                                                                                       | 118.014           |
+| WikiCinema-small-train  | 345    | 8374      | 52712  | 89306  | 437     | actor=284<br/> film=61                                                                                                                                       | 84.364            |
+| WikiCinema-small-val    | 73     | 1650      | 13362  | 19280  | 305     | actor=59<br/> film=14                                                                                                                                        | 18.651            |
+| WikiCinema-small-test   | 75     | 1744      | 14777  | 21567  | 313     | actor=62<br/> film=13                                                                                                                                        | 19.851            |
+| WikiCinema-medium-full  | 493    | 11750     | 101529 | 196061 | 541     | actor=405<br/> film=88                                                                                                                                       | 196.413           |
+| WikiCinema-medium-train | 345    | 8374      | 75900  | 138897 | 491     | actor=284<br/> film=61                                                                                                                                       | 142.091           |
+| WikiCinema-medium-val   | 73     | 1650      | 19674  | 30152  | 344     | actor=59<br/> film=14                                                                                                                                        | 31.722            |
+| WikiCinema-medium-test  | 75     | 1744      | 22102  | 34499  | 342     | actor=62<br/> film=13                                                                                                                                        | 33.674            |
+| WikiCinema-large-full   | 493    | 11750     | 185098 | 397546 | 614     | actor=405<br/> film=88                                                                                                                                       | 475.679           |
+| WikiCinema-large-train  | 345    | 8374      | 139598 | 284417 | 575     | actor=284<br/> film=61                                                                                                                                       | 333.148           |
+| WikiCinema-large-val    | 73     | 1650      | 37352  | 63744  | 412     | actor=59<br/> film=14                                                                                                                                        | 68.62             |
+| WikiCinema-large-test   | 75     | 1744      | 43238  | 74205  | 426     | actor=62<br/> film=13                                                                                                                                        | 87.07             |
+| WikiPro-small-full      | 493    | 9853      | 79825  | 125912 | 616     | actor=58<br/> football=156<br/> journalist=14<br/> lawyer=16<br/> painter=23<br/> player=25<br/> politician=125<br/> singer=27<br/> sport=21<br/> writer=28  | 126.119           |
+| WikiPro-small-train     | 345    | 6832      | 57529  | 87768  | 575     | actor=41<br/> football=109<br/> journalist=10<br/> lawyer=11<br/> painter=16<br/> player=17<br/> politician=87<br/> singer=19<br/> sport=15<br/> writer=20   | 89.874            |
+| WikiPro-small-val       | 74     | 1548      | 15769  | 21351  | 405     | actor=9<br/> football=23<br/> journalist=2<br/> lawyer=3<br/> painter=3<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 21.021            |
+| WikiPro-small-test      | 74     | 1484      | 15657  | 21145  | 384     | actor=8<br/> football=24<br/> journalist=2<br/> lawyer=2<br/> painter=4<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 21.743            |
+| WikiPro-medium-full     | 493    | 9853      | 119305 | 198663 | 670     | actor=58<br/> football=156<br/> journalist=14<br/> lawyer=16<br/> painter=23<br/> player=25<br/> politician=125<br/> singer=27<br/> sport=21<br/> writer=28  | 208.157           |
+| WikiPro-medium_train    | 345    | 6832      | 86434  | 138676 | 633     | actor=41<br/> football=109<br/> journalist=10<br/> lawyer=11<br/> painter=16<br/> player=17<br/> politician=87<br/> singer=19<br/> sport=15<br/> writer=20   | 141.563           |
+| WikiPro-medium_val      | 74     | 1548      | 24230  | 34636  | 463     | actor=9<br/> football=23<br/> journalist=2<br/> lawyer=3<br/> painter=3<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 36.045            |
+| WikiPro-medium_test     | 74     | 1484      | 24117  | 34157  | 462     | actor=8<br/> football=24<br/> journalist=2<br/> lawyer=2<br/> painter=4<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 36.967            |
+| WikiPro-large-full      | 493    | 9853      | 230442 | 412766 | 769     | actor=58<br/> football=156<br/> journalist=14<br/> lawyer=16<br/> painter=23<br/> player=25<br/> politician=125<br/> singer=27<br/> sport=21<br/> writer=28  | 489.409           |
+| WikiPro-large-train     | 345    | 6832      | 166685 | 290069 | 725     | actor=41<br/> football=109<br/> journalist=10<br/> lawyer=11<br/> painter=16<br/> player=17<br/> politician=87<br/> singer=19<br/> sport=15<br/> writer=20   | 334.864           |
+| WikiPro-large-val       | 74     | 1548      | 48205  | 74387  | 549     | actor=9<br/> football=23<br/> journalist=2<br/> lawyer=3<br/> painter=3<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 84.089            |
+| WikiPro-large-test      | 74     | 1484      | 47981  | 72845  | 546     | actor=8<br/> football=24<br/> journalist=2<br/> lawyer=2<br/> painter=4<br/> player=4<br/> politician=19<br/> singer=4<br/> sport=3<br/> writer=4            | 92.545            |
+| WikiProFem-small-full   | 468    | 8338      | 79926  | 123193 | 571     | actor=141<br/> athletic=25<br/> football=24<br/> journalist=16<br/> painter=16<br/> player=32<br/> politician=81<br/> singer=69<br/> sport=18<br/> writer=46 | 177.63            |
+| WikiProFem-small_train  | 330    | 5587      | 58329  | 87492  | 521     | actor=98<br/> athletic=18<br/> football=17<br/> journalist=9<br/> painter=13<br/> player=22<br/> politician=57<br/> singer=48<br/> sport=14<br/> writer=34   | 127.614           |
+| WikiProFem-small_val    | 68     | 1367      | 14148  | 19360  | 344     | actor=21<br/> athletic=4<br/> football=3<br/> journalist=4<br/> painter=1<br/> player=5<br/> politician=13<br/> singer=11<br/> sport=1<br/> writer=5         | 29.081            |
+| WikiProFem-small_test   | 70     | 1387      | 13642  | 18567  | 360     | actor=22<br/> athletic=3<br/> football=4<br/> journalist=3<br/> painter=2<br/> player=5<br/> politician=11<br/> singer=10<br/> sport=3<br/> writer=7         | 27.466            |
+| WikiProFem-medium-full  | 468    | 8338      | 122728 | 196838 | 631     | actor=141<br/> athletic=25<br/> football=24<br/> journalist=16<br/> painter=16<br/> player=32<br/> politician=81<br/> singer=69<br/> sport=18<br/> writer=46 | 301.718           |
+| WikiProFem-medium_train | 330    | 5587      | 89922  | 140505 | 600     | actor=98<br/> athletic=18<br/> football=17<br/> journalist=9<br/> painter=13<br/> player=22<br/> politician=57<br/> singer=48<br/> sport=14<br/> writer=34   | 217.699           |
+| WikiProFem-medium_val   | 68     | 1367      | 21978  | 31230  | 409     | actor=21<br/> athletic=4<br/> football=3<br/> journalist=4<br/> painter=1<br/> player=5<br/> politician=13<br/> singer=11<br/> sport=1<br/> writer=5         | 46.793            |
+| WikiProFem-medium_test  | 70     | 1387      | 21305  | 29919  | 394     | actor=22<br/> athletic=3<br/> football=4<br/> journalist=3<br/> painter=2<br/> player=5<br/> politician=11<br/> singer=10<br/> sport=3<br/> writer=7         | 46.317            |
+| WikiProFem-large-full   | 468    | 8338      | 248012 | 413895 | 722     | actor=141<br/> athletic=25<br/> football=24<br/> journalist=16<br/> painter=16<br/> player=32<br/> politician=81<br/> singer=69<br/> sport=18<br/> writer=46 | 768.99            |
+| WikiProFem-large-train  | 330    | 5587      | 183710 | 297686 | 676     | actor=98<br/> athletic=18<br/> football=17<br/> journalist=9<br/> painter=13<br/> player=22<br/> politician=57<br/> singer=48<br/> sport=14<br/> writer=34   | 544.893           |
+| WikiProFem-large-val    | 68     | 1367      | 46018  | 67193  | 492     | actor=21<br/> athletic=4<br/> football=3<br/> journalist=4<br/> painter=1<br/> player=5<br/> politician=13<br/> singer=11<br/> sport=1<br/> writer=5         | 116.758           |
+| WikiProFem-large-test   | 70     | 1387      | 44193  | 63563  | 472     | actor=22<br/> athletic=3<br/> football=4<br/> journalist=3<br/> painter=2<br/> player=5<br/> politician=11<br/> singer=10<br/> sport=3<br/> writer=7         | 118.524           |
 
 **Keep in mind that by providing a new set of seed nodes, you can generate the output for your own dataset.**
 
@@ -219,56 +219,56 @@ In the following you can see a sample of the graph format (we highly recommend u
 
 ### CSV Format
 
-After unzipping `{version}_{size}_{datasettype}.zip` file, you will find the following CSV files:
+After unzipping `{variant_index}_{size}_{dataset_type}.zip` file, you will find the following CSV files:
 
-`{version}_{size}_{datasettype}__entities.csv` contains entities. An entity is a Wikidata item (node) in our
+`{variant}_{size}_{dataset_type}__entities.csv` contains entities. An entity is a Wikidata item (node) in our
 dataset.
 
 | Field           | Description                          | datatype |
 |-----------------|--------------------------------------|----------| 
 | id              | incremental integer starting by zero | int      |
-| entity          | Wikidata qid (`Qdddd`)               | string   |
+| entity          | Wikidata qid `Qdddd`                 | string   |
 | wikidata_label  | Wikidata label (nullable)            | string   |
 | wikidata_desc   | Wikidata description (nullable)      | string   |
 | wikipedia_title | Wikipedia title (nullable)           | string   |
 | wikipedia_id    | Wikipedia page id (nullable)         | long     |
 
-`{version}_{size}_{datasettype}__root_entities.csv` contains root entities. A root entity is a seed node
+`{variant_index}_{size}_{datasettype}__root_entities.csv` contains root entities. A root entity is a seed node
 described previously.
 
 | Field    | Description                                              | datatype |
 |----------|----------------------------------------------------------|----------|
-| entity   | id key in `{version}_{size}_{datasettype}__entities.csv` | int      |
+| entity   | id key in `{variant_index}_{size}_{dataset_type}__entities.csv` | int      |
 | category | category                                                 | string   |
 
-`{version}_{size}_{datasettype}__predicates.csv` contains predicates. A predicate is a Wikidata property or a describing
+`{variant_index}_{size}_{datasettype}__predicates.csv` contains predicates. A predicate is a Wikidata property or a describing
 a connection.
 
 | Field           | Description                              | datatype |
 |-----------------|------------------------------------------|----------| 
 | id              | incremental integer starting by zero     | int      |
-| predicate       | Wikidata Property id (`Pdddd`)           | string   |
+| predicate       | Wikidata Property id `Pdddd`             | string   |
 | predicate_label | Wikidata Property label (nullable)       | string   |
 | predicate_desc  | Wikidata Property description (nullable) | string   |
 
-`{version}_{size}_{datasettype}__triples.csv` contains triples. A triple is an edge between two entities with a
+`{variant_index}_{size}_{datasettype}__triples.csv` contains triples. A triple is an edge between two entities with a
 predicate.
 
 | Field     | Description                                                | datatype |
 |-----------|------------------------------------------------------------|----------| 
-| subject   | id key in `{version}_{size}_{datasettype}__entities.csv`   | int      |
-| predicate | id key in `{version}_{size}_{datasettype}__predicates.csv` | int      |
-| object    | id key in `{version}_{size}_{datasettype}__entities.csv`   | int      |
+| subject   | id key in `{variant_index}_{size}_{dataset_type}__entities.csv`   | int      |
+| predicate | id key in `{variant_index}_{size}_{dataset_type}__predicates.csv` | int      |
+| object    | id key in `{variant_index}_{size}_{dataset_type}__entities.csv`   | int      |
 
-`{version}_{size}_{datasettype}__ground_truth.csv` contains ground truth triples. A ground truth triple is an edge that
+`{variant_index}_{size}_{dataset_type}__ground_truth.csv` contains ground truth triples. A ground truth triple is an edge that
 is marked as a summary for a root entity.
 
-| Field       | Description                                                   | datatype |
-|-------------|---------------------------------------------------------------|----------| 
-| root_entity | entity in `{version}_{size}_{datasettype}__root_entities.csv` | int      |
-| subject     | id key in `{version}_{size}_{datasettype}__entities.csv`      | int      |
-| predicate   | id key in `{version}_{size}_{datasettype}__predicates.csv`    | int      |
-| object      | id key in `{version}_{size}_{datasettype}__entities.csv`      | int      |
+| Field       | Description                                                          | datatype |
+|-------------|----------------------------------------------------------------------|----------| 
+| root_entity | entity in `{variant_index}_{size}_{dataset_type}__root_entities.csv` | int      |
+| subject     | id key in `{variant_index}_{size}_{dataset_type}__entities.csv`       | int      |
+| predicate   | id key in `{variant_index}_{size}_{dataset_type}__predicates.csv`     | int      |
+| object      | id key in `{variant_index}_{size}_{dataset_type}__entities.csv`       | int      |
 
 **Note: for this file one of the columns `subject` or `object` is equal to the `root_entity`.**
 
@@ -314,7 +314,8 @@ root_entity,subject,predicate,object
 
 ### GraphML Example
 
-The same graph can be represented in GraphML format:
+The same graph can be represented in GraphML format, available in
+[release page](https://github.com/msorkhpar/wiki-entity-summarization/releases/tag/1.0.4).
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -451,71 +452,42 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 In the following, you can check other licenses that we used as external services, libraries, or software:
 
 1. Wikipedia:
-
-- https://www.gnu.org/licenses/fdl-1.3.html
-- https://creativecommons.org/licenses/by-sa/3.0/
-- https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
-
+    - https://www.gnu.org/licenses/fdl-1.3.html
+    - https://creativecommons.org/licenses/by-sa/3.0/
+    - https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
 2. Wikidata:
-
-- https://creativecommons.org/publicdomain/zero/1.0/
-- https://creativecommons.org/licenses/by-sa/3.0/
-
+    - https://creativecommons.org/publicdomain/zero/1.0/
+    - https://creativecommons.org/licenses/by-sa/3.0/
 3. Python:
-
-- https://docs.python.org/3/license.html#psf-license
-- https://docs.python.org/3/license.html#bsd0
-- https://docs.python.org/3/license.html#otherlicenses
-
+    - https://docs.python.org/3/license.html#psf-license
+    - https://docs.python.org/3/license.html#bsd0
+    - https://docs.python.org/3/license.html#otherlicenses
 4. DistilBERT:
-
-- https://github.com/RayWilliam46/FineTune-DistilBERT/blob/main/LICENSE
-
+    - https://github.com/RayWilliam46/FineTune-DistilBERT/blob/main/LICENSE
 5. Networkx:
-
-- https://github.com/networkx/nx-guides/blob/main/LICENSE
-
+    - https://github.com/networkx/nx-guides/blob/main/LICENSE
 6. Postgres:
-
-- https://opensource.org/license/postgresql
-
+    - https://opensource.org/license/postgresql
 7. Neo4j:
-
-- https://www.gnu.org/licenses/quick-guide-gplv3.html
-
+    - https://www.gnu.org/licenses/quick-guide-gplv3.html
 8. Docker:
-
-- https://github.com/moby/moby/blob/master/LICENSE
-
+    - https://github.com/moby/moby/blob/master/LICENSE
 9. PyTorch:
-
-- https://github.com/intel/torch/blob/master/LICENSE.md
-
+    - https://github.com/intel/torch/blob/master/LICENSE.md
 10. Scikit-learn:
-
-- https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
-
+    - https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
 11. Pandas:
-
-- https://github.com/pandas-dev/pandas/blob/main/LICENSE
-
+    - https://github.com/pandas-dev/pandas/blob/main/LICENSE
 12. Numpy:
-
-- https://numpy.org/doc/stable/license.html
-
+    - https://numpy.org/doc/stable/license.html
 13. Java-open:
-
-- https://github.com/openjdk/jdk21/blob/master/LICENSE
-
+    - https://github.com/openjdk/jdk21/blob/master/LICENSE
 14. Spring framework:
-
-- https://github.com/spring-projects/spring-boot/blob/main/LICENSE.txt
-
+    - https://github.com/spring-projects/spring-boot/blob/main/LICENSE.txt
 15. Other libraries:
-
-- https://github.com/tatuylonen/wikitextprocessor/blob/main/LICENSE
-- https://github.com/aaronsw/html2text/blob/master/COPYING
-- https://github.com/earwig/mwparserfromhell/blob/main/LICENSE
-- https://github.com/more-itertools/more-itertools/blob/master/LICENSE
-- https://github.com/siznax/wptools/blob/master/LICENSE
-- https://github.com/tqdm/tqdm/blob/master/LICENCE
+    - https://github.com/tatuylonen/wikitextprocessor/blob/main/LICENSE
+    - https://github.com/aaronsw/html2text/blob/master/COPYING
+    - https://github.com/earwig/mwparserfromhell/blob/main/LICENSE
+    - https://github.com/more-itertools/more-itertools/blob/master/LICENSE
+    - https://github.com/siznax/wptools/blob/master/LICENSE
+    - https://github.com/tqdm/tqdm/blob/master/LICENCE
