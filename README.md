@@ -221,7 +221,7 @@ In the following you can see a sample of the graph format (we highly recommend u
 
 After unzipping `{variant_index}_{size}_{dataset_type}.zip` file, you will find the following CSV files:
 
-`{variant}_{size}_{dataset_type}__entities.csv` contains entities. An entity is a Wikidata item (node) in our
+`{variant_index}_{size}_{dataset_type}__entities.csv` contains entities. An entity is a Wikidata item (node) in our
 dataset.
 
 | Field           | Description                          | datatype |
@@ -236,12 +236,13 @@ dataset.
 `{variant_index}_{size}_{datasettype}__root_entities.csv` contains root entities. A root entity is a seed node
 described previously.
 
-| Field    | Description                                              | datatype |
-|----------|----------------------------------------------------------|----------|
+| Field    | Description                                                     | datatype |
+|----------|-----------------------------------------------------------------|----------|
 | entity   | id key in `{variant_index}_{size}_{dataset_type}__entities.csv` | int      |
-| category | category                                                 | string   |
+| category | category                                                        | string   |
 
-`{variant_index}_{size}_{datasettype}__predicates.csv` contains predicates. A predicate is a Wikidata property or a describing
+`{variant_index}_{size}_{datasettype}__predicates.csv` contains predicates. A predicate is a Wikidata property or a
+describing
 a connection.
 
 | Field           | Description                              | datatype |
@@ -254,21 +255,22 @@ a connection.
 `{variant_index}_{size}_{datasettype}__triples.csv` contains triples. A triple is an edge between two entities with a
 predicate.
 
-| Field     | Description                                                | datatype |
-|-----------|------------------------------------------------------------|----------| 
+| Field     | Description                                                       | datatype |
+|-----------|-------------------------------------------------------------------|----------| 
 | subject   | id key in `{variant_index}_{size}_{dataset_type}__entities.csv`   | int      |
 | predicate | id key in `{variant_index}_{size}_{dataset_type}__predicates.csv` | int      |
 | object    | id key in `{variant_index}_{size}_{dataset_type}__entities.csv`   | int      |
 
-`{variant_index}_{size}_{dataset_type}__ground_truth.csv` contains ground truth triples. A ground truth triple is an edge that
+`{variant_index}_{size}_{dataset_type}__ground_truth.csv` contains ground truth triples. A ground truth triple is an
+edge that
 is marked as a summary for a root entity.
 
 | Field       | Description                                                          | datatype |
 |-------------|----------------------------------------------------------------------|----------| 
 | root_entity | entity in `{variant_index}_{size}_{dataset_type}__root_entities.csv` | int      |
-| subject     | id key in `{variant_index}_{size}_{dataset_type}__entities.csv`       | int      |
-| predicate   | id key in `{variant_index}_{size}_{dataset_type}__predicates.csv`     | int      |
-| object      | id key in `{variant_index}_{size}_{dataset_type}__entities.csv`       | int      |
+| subject     | id key in `{variant_index}_{size}_{dataset_type}__entities.csv`      | int      |
+| predicate   | id key in `{variant_index}_{size}_{dataset_type}__predicates.csv`    | int      |
+| object      | id key in `{variant_index}_{size}_{dataset_type}__entities.csv`      | int      |
 
 **Note: for this file one of the columns `subject` or `object` is equal to the `root_entity`.**
 
