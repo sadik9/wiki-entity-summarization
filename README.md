@@ -100,7 +100,7 @@ These datasets contain different sets of seed nodes, categorized by various huma
       [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_medium_train.zip),
       [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_medium_val.zip),
       [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_medium_test.zip)
-    - large [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large.zip),
+    - large [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large_full.zip),
       [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large_train.zip),
       [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large_val.zip),
       [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/1_large_test.zip)
@@ -113,7 +113,7 @@ These datasets contain different sets of seed nodes, categorized by various huma
       [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_medium_train.zip),
       [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_medium_val.zip),
       [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_medium_test.zip)
-    - large [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large.zip),
+    - large [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large_full.zip),
       [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large_train.zip),
       [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large_val.zip),
       [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/2_large_test.zip)
@@ -126,7 +126,7 @@ These datasets contain different sets of seed nodes, categorized by various huma
       [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_medium_train.zip),
       [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_medium_val.zip),
       [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_medium_test.zip)
-    - large [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large.zip),
+    - large [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large_full.zip),
       [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large_train.zip),
       [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large_val.zip),
       [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/3_large_test.zip)
@@ -139,7 +139,7 @@ These datasets contain different sets of seed nodes, categorized by various huma
       [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_medium_train.zip),
       [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_medium_val.zip),
       [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_medium_test.zip)
-    - large [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_large.zip),
+    - large [full](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_large_full.zip),
       [train](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_large_train.zip),
       [val](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_large_val.zip),
       [test](https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.4/4_large_test.zip)
