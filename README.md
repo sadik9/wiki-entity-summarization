@@ -254,11 +254,11 @@ a connection.
 `{version}_{size}_{datasettype}__triples.csv` contains triples. A triple is an edge between two entities with a
 predicate.
 
-| Field     | Description                                              | datatype |
-|-----------|----------------------------------------------------------|----------| 
-| subject   | id key in `{version}_{size}_{datasettype}__entities.csv` | int      |
-| predicate | Wikidata Property id (`Pdddd`)                           | int      |
-| object    | id key in `{version}_{size}_{datasettype}__entities.csv` | int      |
+| Field     | Description                                                | datatype |
+|-----------|------------------------------------------------------------|----------| 
+| subject   | id key in `{version}_{size}_{datasettype}__entities.csv`   | int      |
+| predicate | id key in `{version}_{size}_{datasettype}__predicates.csv` | int      |
+| object    | id key in `{version}_{size}_{datasettype}__entities.csv`   | int      |
 
 `{version}_{size}_{datasettype}__ground_truth.csv` contains ground truth triples. A ground truth triple is an edge that
 is marked as a summary for a root entity.
@@ -267,7 +267,7 @@ is marked as a summary for a root entity.
 |-------------|---------------------------------------------------------------|----------| 
 | root_entity | entity in `{version}_{size}_{datasettype}__root_entities.csv` | int      |
 | subject     | id key in `{version}_{size}_{datasettype}__entities.csv`      | int      |
-| predicate   | Wikidata Property id (`Pdddd`)                                | int      |
+| predicate   | id key in `{version}_{size}_{datasettype}__predicates.csv`    | int      |
 | object      | id key in `{version}_{size}_{datasettype}__entities.csv`      | int      |
 
 **Note: for this file one of the columns `subject` or `object` is equal to the `root_entity`.**
