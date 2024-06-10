@@ -384,7 +384,9 @@ The same graph can be represented in GraphML format:
 
 ## Usage
 
-To get started with this project, first fork this project, then clone your repository and install the necessary
+### Generate a New Dataset
+
+To get started with this project, first fork this project and install the necessary
 dependencies using Poetry.
 
 ```bash
@@ -430,6 +432,8 @@ python3 main.py [-h] [--min_valid_summary_edges MIN_VALID_SUMMARY_EDGES]
                 categories                Seed node categories in comma separated format (optional)
 
 ```
+
+### Re-generate WikES Dataset
 
 To re-construct our pre-generated datasets, you can use the following command:
 
