@@ -1,3 +1,5 @@
+![GitHub License](https://img.shields.io/github/license/msorkhpar/wiki-entity-summarization-toolkit)
+
 # Wiki-Entity-Summarization
 
 This repository leverages
