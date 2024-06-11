@@ -1,4 +1,4 @@
-![GitHub License](https://img.shields.io/github/license/msorkhpar/wiki-entity-summarization-toolkit)
+![GitHub License](https://img.shields.io/github/license/msorkhpar/wiki-entity-summarization)
 
 # Wiki-Entity-Summarization
 
