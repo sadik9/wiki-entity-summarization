@@ -1,5 +1,0 @@
-psycopg2-binary
-neo4j
-networkx
-more_itertools
-python-dotenv

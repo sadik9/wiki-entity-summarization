@@ -6,6 +6,7 @@ import networkx as nx
 
 
 def find_pickle_files(directory):
+    print(directory)
     pickle_files = {}
     for root, _, files in os.walk(directory):
         for file in files:
@@ -60,85 +61,85 @@ def generate_output(directory, files, base_url, time_report):
         result = process_graph_file(pickle_file)
         file_url = f"[{f}]({base_url}/{f}.zip"
         file_urls += f"{file_url} \n"
+        csv_url = f"[csv]({base_url}/{f}.zip)"
+        graphml_url = f"[graphml]({base_url}/{f}.graphml)"
+        croissant_url = f"[croissant.json]({base_url}/{f}.croissant.json)"
         output_rows.append(
-            f"| {f} | {result['num_roots']} | {result['num_summary_edges']} | "
+            f"| {f} </br>{csv_url}, {graphml_url}, {croissant_url} | {result['num_roots']} | {result['num_summary_edges']} | "
             f"{result['num_nodes']} | {result['num_edges']} | {result['num_predicates']} |"
             f" {result['category_distribution_str']} | {time_report[f]}|"
         )
 
-    header = ("| dataset | #roots | #smmary_edges | #nodes | #edges | #predicates | "
-              "roots category distribution | Running Time(sec) |")
-    separator = ("|-------------|--------|---------------|--------|-----|--------|"
-                 "------------------------------|------------|")
+    header = ("| dataset (variant, size, None/train/val/test)                                                                                                                                                                                                                                                                                                                                          | #roots | #smmaries | #nodes | #edges | #labels | roots category distribution                                                                                                                                  | Running Time(sec) |")
+    separator = ("|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------|-----------|--------|--------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|")
     output = f"{header}\n{separator}\n" + "\n".join(output_rows)
 
     return output, file_urls
 
 
 if __name__ == "__main__":
-    datasets = ['1', '2', '3', '4']
-    sizes = ['small', 'medium', 'large']
-    types = ['unsupervised', 'train', 'val', 'test']
+    datasets = ['WikiLitArt', 'WikiCinema', 'WikiPro', 'WikiProFem']
+    sizes = ['s', 'm', 'l']
+    types = ['', '-train', '-val', '-test']
     dataset_files = list(itertools.product(list(itertools.product(datasets, sizes)), types))
     files = []
     for (dataset, size), t in dataset_files:
-        files.append(f"{dataset}_{size}_{t}")
+        files.append(f"{dataset}-{size}{t}")
 
     time_report = {
 
-        '1_small_unsupervised': 91.934,
-        '1_small_train': 66.023,
-        '1_small_val': 14.364,
-        '1_small_test': 14.6,
-        '1_medium_unsupervised': 155.368,
-        '1_medium_train': 111.636,
-        '1_medium_val': 22.957,
-        '1_medium_test': 26.187,
-        '1_large_unsupervised': 353.113,
-        '1_large_train': 244.544,
-        '1_large_val': 57.263,
-        '1_large_test': 60.466,
-        '2_small_unsupervised': 118.014,
-        '2_small_train': 84.364,
-        '2_small_val': 18.651,
-        '2_small_test': 19.851,
-        '2_medium_unsupervised': 196.413,
-        '2_medium_train': 142.091,
-        '2_medium_val': 31.722,
-        '2_medium_test': 33.674,
-        '2_large_unsupervised': 475.679,
-        '2_large_train': 333.148,
-        '2_large_val': 68.62,
-        '2_large_test': 87.07,
-        '3_small_unsupervised': 126.119,
-        '3_small_train': 89.874,
-        '3_small_val': 21.021,
-        '3_small_test': 21.743,
-        '3_medium_unsupervised': 208.157,
-        '3_medium_train': 141.563,
-        '3_medium_val': 36.045,
-        '3_medium_test': 36.967,
-        '3_large_unsupervised': 489.409,
-        '3_large_train': 334.864,
-        '3_large_val': 84.089,
-        '3_large_test': 92.545,
-        '4_small_unsupervised': 177.63,
-        '4_small_train': 127.614,
-        '4_small_val': 29.081,
-        '4_small_test': 27.466,
-        '4_medium_unsupervised': 301.718,
-        '4_medium_train': 217.699,
-        '4_medium_val': 46.793,
-        '4_medium_test': 46.317,
-        '4_large_unsupervised': 768.99,
-        '4_large_train': 544.893,
-        '4_large_val': 116.758,
-        '4_large_test': 118.524,
+        'WikiLitArt-s': 91.934,
+        'WikiLitArt-s-train': 66.023,
+        'WikiLitArt-s-val': 14.364,
+        'WikiLitArt-s-test': 14.6,
+        'WikiLitArt-m': 155.368,
+        'WikiLitArt-m-train': 111.636,
+        'WikiLitArt-m-val': 22.957,
+        'WikiLitArt-m-test': 26.187,
+        'WikiLitArt-l': 353.113,
+        'WikiLitArt-l-train': 244.544,
+        'WikiLitArt-l-val': 57.263,
+        'WikiLitArt-l-test': 60.466,
+        'WikiCinema-s': 118.014,
+        'WikiCinema-s-train': 84.364,
+        'WikiCinema-s-val': 18.651,
+        'WikiCinema-s-test': 19.851,
+        'WikiCinema-m': 196.413,
+        'WikiCinema-m-train': 142.091,
+        'WikiCinema-m-val': 31.722,
+        'WikiCinema-m-test': 33.674,
+        'WikiCinema-l': 475.679,
+        'WikiCinema-l-train': 333.148,
+        'WikiCinema-l-val': 68.62,
+        'WikiCinema-l-test': 87.07,
+        'WikiPro-s': 126.119,
+        'WikiPro-s-train': 89.874,
+        'WikiPro-s-val': 21.021,
+        'WikiPro-s-test': 21.743,
+        'WikiPro-m': 208.157,
+        'WikiPro-m-train': 141.563,
+        'WikiPro-m-val': 36.045,
+        'WikiPro-m-test': 36.967,
+        'WikiPro-l': 489.409,
+        'WikiPro-l-train': 334.864,
+        'WikiPro-l-val': 84.089,
+        'WikiPro-l-test': 92.545,
+        'WikiProFem-s': 177.63,
+        'WikiProFem-s-train': 127.614,
+        'WikiProFem-s-val': 29.081,
+        'WikiProFem-s-test': 27.466,
+        'WikiProFem-m': 301.718,
+        'WikiProFem-m-train': 217.699,
+        'WikiProFem-m-val': 46.793,
+        'WikiProFem-m-test': 46.317,
+        'WikiProFem-l': 768.99,
+        'WikiProFem-l-train': 544.893,
+        'WikiProFem-l-val': 116.758,
+        'WikiProFem-l-test': 118.524,
     }
 
     output_path = './data/output/'
-    directory = './data/output'
-    base_url = "https://github.com/msorkhpar/wiki-entity-summarization/releases/download/v1.0"
+    directory = '/home/mks/.wikes_data/1.0.5/'
+    base_url = "https://github.com/msorkhpar/wiki-entity-summarization/releases/download/1.0.5"
     output, file_urls = generate_output(directory, files, base_url, time_report)
     print(output)
-    print(file_urls)
