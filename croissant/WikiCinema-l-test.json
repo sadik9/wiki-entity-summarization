@@ -48,6 +48,8 @@
   "name": "WikiCinema-l-test",
   "description": "WikiCinema-l-test is member of WikES dataset generator for the Entity Summarization task.",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "citeAs": "@misc{javadi2024wiki, title={Wiki Entity Summarization Benchmark}, author={Saeedeh Javadi and Atefeh Moradan and Mohammad Sorkhpar and Klim Zaporojets and Davide Mottin and Ira Assent},year={2024},eprint={2406.08435}, archivePrefix={arXiv}, primaryClass={cs.IR}}",
+  "datePublished": "2024-06-12T00:00:00",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "url": "https://github.com/msorkhpar/wiki-entity-summarization",
   "version": "1.0.5",
