@@ -1,4 +1,4 @@
-![GitHub License](https://img.shields.io/github/license/msorkhpar/wiki-entity-summarization)
+[![arXiv](https://img.shields.io/badge/arXiv-2406.08435-B31B1B.svg)](https://doi.org/10.48550/arXiv.2406.08435)![GitHub License](https://img.shields.io/github/license/msorkhpar/wiki-entity-summarization)![GitHub Release](https://img.shields.io/github/v/release/msorkhpar/wiki-entity-summarization)
 
 # Wiki-Entity-Summarization
 
@@ -428,6 +428,21 @@ python3 human_history_dataset.py
 
 **This project uses our [pre-processor project](https://github.com/msorkhpar/wiki-entity-summarization-preprocessor)
 databases. Make sure you have loaded the data and run the databases properly.**
+
+## Citation
+
+If you use this project in your research, please cite the following paper:
+
+```bibtex
+@misc{javadi2024wiki,
+    title = {Wiki Entity Summarization Benchmark},
+    author = {Saeedeh Javadi and Atefeh Moradan and Mohammad Sorkhpar and Klim Zaporojets and Davide Mottin and Ira Assent},
+    year = {2024},
+    eprint = {2406.08435},
+    archivePrefix = {arXiv},
+    primaryClass = {cs.IR}
+}
+```
 
 ## License
 
