@@ -4,13 +4,17 @@
 
 This repository leverages
 the [wiki-entity-summarization-preprocessor](https://github.com/msorkhpar/wiki-entity-summarization-preprocessor)
-project to construct a graph based on a given set of nodes with their summaries as ground truths. The project tries to
-maintain the structure of the Wikidata knowledge graph by performing random walk sampling with a depth of two, starting
-from seed nodes. It then checks if the expanded graph is a single weakly connected component. If not, it finds K paths
-to connect the components. The end result is a heterogeneous graph with nodes and edges of different types.
+project to construct an Entity Summarization Graph based on a given set of nodes. The project tries to
+maintain the structure of the Wikidata knowledge graph by performing random walk sampling with a depth of `K`, starting
+from seed nodes, after all the summary edges have been added to the result.
+It then checks if the expanded graph is a single weakly connected component. If not, it finds `B` paths
+to connect the components. The final result is a heterogeneous graph consisting of the seed nodes,
+their summary edges, (1..K)-hop neighbors of the seed nodes and their edges, and any intermediary nodes added to ensure
+graph connectivity. Each node and edge in the graph is enriched with metadata obtained from Wikidata, Wikipedia, and
+predicate information, providing additional context and details about the entities and their relationships.
 <br/>
 <br/>
-![A single root entity with its summary edges and other expanded edges by random walk](/Wiki-es-example.drawio.svg)
+![A single root entity with its summary edges and other expanded edges by random walk](/Wiki-es-example.drawio.png)
 
 ## Loading the Datasets
 
