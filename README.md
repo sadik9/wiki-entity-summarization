@@ -14,7 +14,7 @@ graph connectivity. Each node and edge in the graph is enriched with metadata ob
 predicate information, providing additional context and details about the entities and their relationships.
 <br/>
 <br/>
-![A single root entity with its summary edges and other expanded edges by random walk](/Wiki-es-example.drawio.png)
+![A single root entity with its summary edges and other expanded edges by random walk](/WikES-example.png)
 
 ## Loading the Datasets
 
