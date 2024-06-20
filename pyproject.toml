@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "wiki-entity-summarization"
-version = "1.0.4"
+version = "1.0.5"
 description = "a comprehensive suite for graph-based entity summarizations dataset generating from user-selected Wikipedia pages. Utilizing a series of interconnected modules, it leverages Wikidata and Wikipedia dumps to construct a dataset, alongside auto-generated ground truths."
 authors = ["Mo Sorkhpar <msorkhpar at outlook [dot] com>"]
 license = "MIT"
