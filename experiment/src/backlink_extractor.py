@@ -1,7 +1,6 @@
 import os
-import pickle
-import pandas as pd
 import requests
+import json
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from tqdm import tqdm
 
@@ -17,30 +16,37 @@ class BacklinkExtractor:
         """
         self.data_path = data_path
         self.result_path = result_path
-        self.results = None
-        self.graph = None
-        self.root_nodes = None
+        self.graph, self.root_nodes = None, None
         self.nodes_for_extraction = set()
         self.dict_roots_neighbors = {}
 
     def load_graph(self):
         """
-        Load the input data.
+        Load the graph data from the dataset.
         """
-        self.graph, _, _, self.root_nodes, _ = DatasetLoader.load_dataset(
+        self.graph, _, _, self.root_nodes, _, _ = DatasetLoader.load_dataset(
             self.data_path)
 
     def get_wiki_id(self, node):
-
+        """
+        Get the Wikipedia ID of a node.
+        :param node: Node to get the Wikipedia ID for.
+        :return: Wikipedia ID of the node.
+        """
         wiki_id = self.graph.nodes[node].get('wikipedia_id')
         if isinstance(wiki_id, list) and wiki_id:
             return wiki_id[0]
         elif isinstance(wiki_id, int):
             return wiki_id
 
-    # Fetch the Wikipedia page title using the page ID
     def get_wikipedia_title_from_id(self, page_id, session, url):
-
+        """
+        Fetch the Wikipedia page title using the page ID.
+        :param page_id: Wikipedia page ID.
+        :param session: Requests session.
+        :param url: Wikipedia API URL.
+        :return: Title of the Wikipedia page.
+        """
         params = {
             "action": "query",
             "pageids": page_id,
@@ -50,17 +56,21 @@ class BacklinkExtractor:
         response = session.get(url=url, params=params)
         data = response.json()
 
-        pages = data['query']['pages']
-        page = pages.get(str(page_id))
-        if page:
-            return page.get('title')
-        else:
-            return None
+        if 'query' in data and 'pages' in data['query']:
+            pages = data['query']['pages']
+            page = pages.get(str(page_id))
+            if page:
+                return page.get('title')
+        return None
 
-    # Retrieve a list of page titles that link to the given page.
-
-    def get_wikipedia_connected_links(page_title, session, url):
-
+    def get_wikipedia_connected_links(self, page_title, session, url):
+        """
+        Retrieve a list of page titles that link to the given page.
+        :param page_title: Title of the Wikipedia page.
+        :param session: Requests session.
+        :param url: Wikipedia API URL.
+        :return: List of page titles that link to the given page.
+        """
         blcontinue = None  # Used for handling pagination
         all_links = []
 
@@ -94,7 +104,7 @@ class BacklinkExtractor:
 
     def collect_nodes_for_extraction(self):
         """
-        Process the data to extract backlinks.
+        Collect nodes for extraction based on their Wikipedia IDs.
         """
         for root in self.root_nodes:
             self.nodes_for_extraction.add(
@@ -103,14 +113,13 @@ class BacklinkExtractor:
             for in_node in self.graph.predecessors(root):
                 self.nodes_for_extraction.add(self.get_wiki_id(in_node))
 
-            for out_node in self.successors(root):
+            for out_node in self.graph.successors(root):
                 self.nodes_for_extraction.add(self.get_wiki_id(out_node))
 
     def run_backlink_extractor(self):
-        # Assuming get_wikipedia_title_from_id and get_wikipedia_connected_links are defined elsewhere
-        # from your_module import get_wikipedia_title_from_id, get_wikipedia_connected_links
-
-        # open a session for query on Wikipedia API
+        """
+        Run the backlink extraction process using multithreading to speed up API calls.
+        """
         session = requests.Session()
         url = "https://en.wikipedia.org/w/api.php"
 
@@ -120,14 +129,22 @@ class BacklinkExtractor:
         with ThreadPoolExecutor() as executor:
             futures = {executor.submit(
                 self.process_node, page_id, session, url): page_id for page_id in nodes_list}
-            for future in tqdm(as_completed(futures), total=len(futures), desc="Infobacklink"):
+            for future in tqdm(as_completed(futures), total=len(futures), desc="Backlink"):
                 n, backlinks = future.result()
                 if backlinks is not None:
                     self.dict_roots_neighbors[n] = backlinks
 
-        print("Infobacklink Computation Done!")
+        print("Backlink Computation Done!")
+        session.close()
 
     def process_node(self, page_id, session, url):
+        """
+        Process a node to get its Wikipedia page title and backlinks.
+        :param page_id: Wikipedia page ID.
+        :param session: Requests session.
+        :param url: Wikipedia API URL.
+        :return: Tuple containing the page ID and its backlinks.
+        """
         page_title = self.get_wikipedia_title_from_id(page_id, session, url)
         if page_title is not None:
             backlinks = self.get_wikipedia_connected_links(
@@ -137,26 +154,24 @@ class BacklinkExtractor:
 
     def save_results(self):
         """
-        Save the results to a file.
+        Save the extracted results to a file.
         """
-        with open(self.result_path, 'wb') as file:
-            pickle.dump(self.results, file)
+        with open(self.result_path, 'w') as file:
+            json.dump(self.dict_roots_neighbors, file)
+
         print(f"Results saved to {self.result_path}")
 
     def load_results(self):
         """
-        Load the results from a file if it exists.
+        Load the extracted results from a file.
         """
-        if os.path.exists(self.result_path):
-            with open(self.result_path, 'rb') as file:
-                self.results = pickle.load(file)
-            print(f"Results loaded from {self.result_path}")
-        else:
-            print("No results file found. Please run the process_data method first.")
+        with open(self.result_path, 'r') as file:
+            self.dict_roots_neighbors = json.load(file)
+        print(f"Results loaded from {self.result_path}")
 
     def run(self):
         """
-        Run the full extraction process, including loading data, processing it, and saving the results.
+        Run the full extraction process, including loading the graph, collecting nodes, extracting backlinks, and saving the results.
         """
         if os.path.exists(self.result_path):
             self.load_results()
