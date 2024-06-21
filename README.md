@@ -5,12 +5,12 @@
 This repository leverages
 the [wiki-entity-summarization-preprocessor](https://github.com/msorkhpar/wiki-entity-summarization-preprocessor)
 project to construct an Entity Summarization Graph based on a given set of nodes. The project tries to
-maintain the structure of the Wikidata knowledge graph by performing random walk sampling with a depth of `K`, starting
-from seed nodes, after all the summary edges have been added to the result.
+maintain the structure of the Wikidata knowledge graph by performing random walk sampling with a depth of `K,` starting
+from seed nodes after all the summary edges have been added to the result.
 It then checks if the expanded graph is a single weakly connected component. If not, it finds `B` paths
 to connect the components. The final result is a heterogeneous graph consisting of the seed nodes,
 their summary edges, (1..K)-hop neighbors of the seed nodes and their edges, and any intermediary nodes added to ensure
-graph connectivity. Each node and edge in the graph is enriched with metadata obtained from Wikidata, Wikipedia, and
+graph connectivity. Each node and edge in the graph is enriched with metadata obtained from Wikidata and Wikipedia and
 predicate information, providing additional context and details about the entities and their relationships.
 <br/>
 <br/>
@@ -53,7 +53,7 @@ repository for more information.
 ### Using mlcroissant
 
 To load WikES datasets, you can use [mlcorissant](https://github.com/mlcommons/croissant/) as well. You can find the
-metadata json files in the [dataset details tabel](#Pre-generated-Datasets). </br>
+metadata JSON files in the [dataset details tabel](#Pre-generated-Datasets). </br>
 
 Here is an example of loading our dataset using mlcorissant:
 
@@ -126,7 +126,7 @@ enwiki-2023-05-1 and wikidata-wiki-2023-05-1).
 ### 4. **Adding Metadata**
 
 - Enhance the final graph with additional metadata for each node and edge.
-- Include labels, descriptions, and other relevant information from Wikidata, Wikipedia, and predicates information.
+- Include labels, descriptions, and other relevant information from Wikidata, Wikipedia, and predicate information.
 
 ### Pre-generated Datasets
 
@@ -399,7 +399,7 @@ python3 main.py [-h] [--min_valid_summary_edges MIN_VALID_SUMMARY_EDGES]
         options:
                 -h, --help                Show this help message and exit
                 --min_valid_summary_edges Minimum number of valid summaries for a seed ndoe
-                --random_walk_depth_len   Depth length of random walks (number of nodes in each ramdom walk)
+                --random_walk_depth_len   Depth length of random walks (number of nodes in each random walk)
                 --bridges_number          Number of connecting path bridges between components
                 --max_threads             Maximum number of threads
                 --output_path             Path to save output data
@@ -413,12 +413,12 @@ python3 main.py [-h] [--min_valid_summary_edges MIN_VALID_SUMMARY_EDGES]
                 --neo4j_host              Neo4j host
                 --neo4j_port              Neo4j port
 
-        positional arguments:
+        Positional arguments:
                 dataset_name              The name of the dataset to process (required)
                 min_random_walk_number    Minimum number of random walks for each seed node (required)
                 max_random_walk_number    Maximum number of random walks for each seed node (required)
-                seed_node_ids             Seed node ids in comma separated format (required)
-                categories                Seed node categories in comma separated format (optional)
+                seed_node_ids             Seed node ids in comma-separated format (required)
+                categories                Seed node categories in comma-separated format (optional)
 
 ```
 
@@ -454,7 +454,7 @@ This project and its released datasets are licensed under the CC BY 4.0 License.
 file for details.
 
 In the following, you can check other licenses that we used as external services, libraries, or software.
-By using this project you accept the third parties' licences.
+By using this project, you accept the third parties' licenses.
 
 1. Wikipedia:
     - https://www.gnu.org/licenses/fdl-1.3.html
