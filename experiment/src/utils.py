@@ -316,7 +316,7 @@ def save_results_json(result, dataset_name, method):
     :param method: Method.
     """
 
-    filename = f'./results/{method}_{dataset_name}_unsupervised.pkl'
+    filename = f'./results/{method}_{dataset_name}_unsupervised.json'
 
     with open(filename, 'w') as file:
         json.dump(result, file)
@@ -324,7 +324,7 @@ def save_results_json(result, dataset_name, method):
     print(f"Results saved to {filename}")
 
 
-def save_results_to_csv(results, dataset_name, method, topK):
+def save_results_to_csv(results, dataset_name, method, method_type_random, topK):
     """
     Save the evaluation results to a CSV file.
     :param results: Evaluation results to be saved.
@@ -334,7 +334,10 @@ def save_results_to_csv(results, dataset_name, method, topK):
     """
     df = pd.DataFrame([results])
 
-    csv_file = f'./results/{dataset_name}_{method}_top{topK}_unsupervised.csv'
+    if method_type_random != None:
+        csv_file = f'./results/{dataset_name}_{method_type_random}_top{topK}_unsupervised.csv'
+    else:
+        csv_file = f'./results/{dataset_name}_{method}_top{topK}_unsupervised.csv'
     df.to_csv(csv_file, index=False)
 
     print(f"Results saved to {csv_file}")
