@@ -19,7 +19,7 @@ class Relin:
         """
         self.dataset_name = dataset_name
         self.data_path = data_path
-        self.G, self.nodes, self.node_labels, self.root_nodes, self.desc = DatasetLoader.load_dataset(
+        self.G, self.nodes, self.node_labels, self.root_nodes, self.relation_frequency, self.desc = DatasetLoader.load_dataset(
             data_path)
         self.triples = TripleProcessor.extract_triples(self.G)
         self.predicate_to_label = extract_predicate_labels(self.G)
@@ -156,7 +156,7 @@ class Relin:
         """
         Evaluate the model using the provided parameters.
         :param topK: Top K results.
-        :param root_nodes: Root nodes for evaluation.
+        :param relin_pagerank_scores: pagerank scores for each node.
         :param results: List to store results.
         """
         f1_list = []

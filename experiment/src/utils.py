@@ -7,6 +7,7 @@ from collections import Counter, defaultdict
 import pickle
 import numpy as np
 import pandas as pd
+import json
 
 
 def import_ESBM(path):
@@ -125,7 +126,18 @@ def import_WIKES(path):
         # Incoming edges
         desc[n].extend([(u, n, d) for u, n, d in G.in_edges(n, data=True)])
 
-    return G, nodes, node_labels, root_nodes, desc
+    # Extract relation frequency in graph
+    predicate_frequency = defaultdict(int)
+    for _, _, data in G.edges(data=True):
+        predicate = data.get('predicate')
+        if predicate:
+            predicate_frequency[predicate] += 1
+
+    # Create a sorted list of predicates and their frequencies
+    relation_frequency = sorted(
+        predicate_frequency.items(), key=lambda x: x[1], reverse=True)
+
+    return G, nodes, node_labels, root_nodes, relation_frequency, desc
 
 
 def extract_triples_from_file(path):
@@ -296,7 +308,23 @@ def save_results(model_scores, dataset_name, method):
     print(f"Results saved to {filename}")
 
 
-def save_results_to_csv(results, dataset_name, method, topK):
+def save_results_json(result, dataset_name, method):
+    """
+    Save the model results to a pkl file.
+    :param result: model results to be saved.
+    :param dataset_name: Name of the dataset.
+    :param method: Method.
+    """
+
+    filename = f'./results/{method}_{dataset_name}_unsupervised.json'
+
+    with open(filename, 'w') as file:
+        json.dump(result, file)
+
+    print(f"Results saved to {filename}")
+
+
+def save_results_to_csv(results, dataset_name, method, method_type_random, topK):
     """
     Save the evaluation results to a CSV file.
     :param results: Evaluation results to be saved.
@@ -306,7 +334,10 @@ def save_results_to_csv(results, dataset_name, method, topK):
     """
     df = pd.DataFrame([results])
 
-    csv_file = f'./results/{dataset_name}_{method}_top{topK}_unsupervised.csv'
+    if method_type_random != None:
+        csv_file = f'./results/{dataset_name}_{method_type_random}_top{topK}_unsupervised.csv'
+    else:
+        csv_file = f'./results/{dataset_name}_{method}_top{topK}_unsupervised.csv'
     df.to_csv(csv_file, index=False)
 
     print(f"Results saved to {csv_file}")
