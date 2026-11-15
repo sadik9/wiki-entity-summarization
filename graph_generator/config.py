@@ -36,6 +36,13 @@ class Config(metaclass=SingletonMeta):
             'help': "number of connecting path bridges between components"
         },
 
+        'max_bridge_search_depth': {
+            'name': 'max_bridge_search_depth',
+            'default': 6,
+            'type': int,
+            'help': "Maximum path length searched when bridging components; components that cannot be connected "
+                    "within it are left out instead of searching forever"
+        },
         'max_threads': {
             'name': 'max_threads',
             'default': min(8, os.cpu_count() or 1),
@@ -163,6 +170,10 @@ class Config(metaclass=SingletonMeta):
         return self.args.bridges_number
 
     @property
+    def max_bridge_search_depth(self) -> int:
+        return self.args.max_bridge_search_depth
+
+    @property
     def max_threads(self) -> int:
         return self.args.max_threads
 
@@ -221,13 +232,14 @@ class Config(metaclass=SingletonMeta):
 
     @property
     def seed_node_ids(self) -> list[str] | None:
-        if not hasattr(self.args, 'seed_node_ids'):
+        # argparse always sets optional positionals (to None), so hasattr() is not enough
+        if not getattr(self.args, 'seed_node_ids', None):
             return None
         return [seed_node.strip() for seed_node in self.args.seed_node_ids.split(',')]
 
     @property
     def categories(self) -> list[str] | None:
-        if not hasattr(self.args, 'categories'):
+        if not getattr(self.args, 'categories', None):
             return None
         return [category.strip() for category in self.args.categories.split(',')]
 

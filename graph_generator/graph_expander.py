@@ -15,12 +15,14 @@ class GraphExpander:
                  random_walk_depth_len: int,
                  min_random_walk_number: int, max_random_walk_number: int):
         def get_scaled_random_walk_range() -> dict[str, int]:
-            log_degrees = {seed_node: np.log(deg) for seed_node, deg in degree_distribution.items()}
+            log_degrees = {seed_node: np.log(max(deg or 0, 1)) for seed_node, deg in degree_distribution.items()}
 
             min_log_deg = min(log_degrees.values())
             max_log_deg = max(log_degrees.values())
             for seed_node, log_deg in log_degrees.items():
-                scaled_log_deg = (log_deg - min_log_deg) / (max_log_deg - min_log_deg)
+                # all seeds having the same degree (e.g. a single seed) used to divide by zero
+                scaled_log_deg = 0.0 if max_log_deg == min_log_deg else (log_deg - min_log_deg) / (
+                        max_log_deg - min_log_deg)
                 degree_distribution[seed_node] = int(
                     min_random_walk_number + scaled_log_deg * (
                             max_random_walk_number - min_random_walk_number)

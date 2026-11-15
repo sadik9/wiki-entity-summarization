@@ -116,6 +116,14 @@ if __name__ == '__main__':
         '4_large_test': ('./data/seed_nodes/4/4-test.csv', 300, 1800),
     }
 
+    # Optional comma separated subset, e.g. DATASETS=2_small_unsupervised, to build one dataset at a time on a laptop
+    selected = [name.strip() for name in os.getenv("DATASETS", "").split(",") if name.strip()]
+    if selected:
+        unknown = set(selected) - dataset_configs.keys()
+        if unknown:
+            raise ValueError(f"Unknown dataset names {sorted(unknown)}")
+        dataset_configs = {name: dataset_configs[name] for name in selected}
+
     for name, (path, min_random_walk_number, max_random_walk_number) in dataset_configs.items():
         seed_nodes, categories = load_seed_nodes(path)
         ProcessManager(name, seed_nodes, min_random_walk_number, max_random_walk_number, categories).run_process()

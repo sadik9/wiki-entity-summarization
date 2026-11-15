@@ -175,6 +175,7 @@ def change_component_label_with(from_label, to_label, session):
     session.run(f"""
     MATCH (m:WikiEntity:{from_label})
     SET m:{to_label}
+    REMOVE m:{from_label}
     """)
     session.run(f"DROP INDEX {from_label}_index")
 
@@ -200,7 +201,6 @@ def remove_component_labels(component_labels, session):
 @manage_neo4j_session
 def fetch_shortest_pairs_between_components(component_label_a, component_label_b, max_depth=1, k=10,
                                             session=None) -> list[tuple[str, str]]:
-    k = min(k, min(len(component_label_a), len(component_label_b)))
     top_pairs = []
     results = session.run(
         f"""
@@ -220,8 +220,9 @@ def fetch_shortest_pairs_between_components(component_label_a, component_label_b
 
 @manage_neo4j_session
 def fetch_shortest_path(a, b, session) -> list[tuple[str, str, str]]:
+    # Only HAS_TYPE edges: SUMMARY edges have no `type` and used to leak into the graph as predicate=None edges
     record = session.run("""
-    MATCH (a:WikiEntity {entityName: $a}), (b:WikiEntity {entityName: $b}) , path = shortestPath((a)-[*]-(b))
+    MATCH (a:WikiEntity {entityName: $a}), (b:WikiEntity {entityName: $b}) , path = shortestPath((a)-[:HAS_TYPE*..15]-(b))
     WHERE a <> b
     RETURN [i IN RANGE(0, LENGTH(path)-1) | 
         {
@@ -232,7 +233,10 @@ def fetch_shortest_path(a, b, session) -> list[tuple[str, str, str]]:
     ] AS legs
     """, a=a, b=b)
     path = list()
-    for leg in record.single()["legs"]:
+    result = record.single()
+    if not result:
+        return path
+    for leg in result["legs"]:
         path.append((leg['start_node'], leg['predicate'], leg['end_node']))
     return path
 

@@ -15,15 +15,18 @@ logger = logging.getLogger(__name__)
 
 
 class SingleComponentBuilder:
-    def __init__(self, initial_graph: nx.MultiDiGraph, bridge_count: int):
+    def __init__(self, initial_graph: nx.MultiDiGraph, bridge_count: int, max_search_depth: int = 6):
         """
         Initialize the SingleComponentBuilder with a deep copy of the initial graph
         and the number of bridges to connect components.
 
         :param initial_graph: The initial multi-directed graph to be processed.
         :param bridge_count: The number of bridges (shortest paths) to connect components.
+        :param max_search_depth: The longest bridge path searched. Without a limit the search never ends when a
+        component cannot be connected, which happens when Neo4j holds only a subset of Wikidata.
         """
         self.bridge_count = bridge_count
+        self.max_search_depth = max_search_depth
         self.es_graph: nx.MultiDiGraph = copy.deepcopy(initial_graph)
 
     def _add_paths_between_components(self, top_pairs, current_component_label, target_component_label):
@@ -42,6 +45,7 @@ class SingleComponentBuilder:
                 connecting_edges_string += f"({start_node})-[:{predicate}]->({end_node})\n"
                 self.es_graph.add_edge(start_node, end_node, key=predicate, predicate=predicate)
                 set_node_label(start_node, target_component_label)
+                set_node_label(end_node, target_component_label)
         logger.info(
             f"Connecting components [{current_component_label}] and [{target_component_label}] with the following edges:"
             f"\n{connecting_edges_string}"
@@ -68,6 +72,11 @@ class SingleComponentBuilder:
                 # Increase search depth if no new connections were made in the last iteration
                 if len(component_labels) == previous_component_count:
                     search_depth += 1
+                    if search_depth > self.max_search_depth:
+                        logger.warning(
+                            f"[{len(component_labels) - 1}] component(s) could not be connected within "
+                            f"[{self.max_search_depth}] hops and stay disconnected: {component_labels[1:]}")
+                        break
                     logger.info(f"Connecting components with searching depth [{search_depth}]")
 
                 previous_component_count = len(component_labels)

@@ -81,7 +81,8 @@ def insert_root_entity_metadata(data: list, cursor) -> None:
     :param cursor:
     :return:
     """
-    cursor.execute("INSERT INTO root_entities(qid, wikidata_label, wikidata_desc, wikipedia_id, wikipedia_title, "
+    # OR REPLACE: a re-run after a failure must not trip over the rows written before it
+    cursor.execute("INSERT OR REPLACE INTO root_entities(qid, wikidata_label, wikidata_desc, wikipedia_id, wikipedia_title, "
                    "category, summaries_counter, degree_counter"
                    ") VALUES (?, ?, ?, ?, ?, ?, ?, ?)", data)
 
@@ -90,7 +91,7 @@ def insert_root_entity_metadata(data: list, cursor) -> None:
 def insert_entities_metadata(entity_ids: list[str], callback: callable, cursor) -> None:
     for entities in batched(entity_ids, 1000):
         data = fetch_entities_metadata(list(entities))
-        cursor.executemany("INSERT INTO entities(qid, wikidata_label, wikidata_desc, wikipedia_id, wikipedia_title "
+        cursor.executemany("INSERT OR REPLACE INTO entities(qid, wikidata_label, wikidata_desc, wikipedia_id, wikipedia_title "
                            ") VALUES (?, ?, ?, ?, ?)", data)
         callback(data)
 
@@ -99,7 +100,7 @@ def insert_entities_metadata(entity_ids: list[str], callback: callable, cursor) 
 def insert_predicates_metadata(predicate_ids: list[str], callback: callable, cursor) -> None:
     for predicates in batched(predicate_ids, 1000):
         data = fetch_predicates_metadata(list(predicates))
-        cursor.executemany("INSERT INTO predicates(property_id, property_label, description"
+        cursor.executemany("INSERT OR REPLACE INTO predicates(property_id, property_label, description"
                            ") VALUES (?, ?, ?)", data)
         callback(data)
 

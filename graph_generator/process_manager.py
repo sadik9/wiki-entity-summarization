@@ -167,7 +167,8 @@ class ProcessManager:
             self.es_graph = (
                 SingleComponentBuilder(
                     self.expanded_graph,
-                    self.config.bridges_number
+                    self.config.bridges_number,
+                    self.config.max_bridge_search_depth
                 )
                 .build_single_component()
             )
