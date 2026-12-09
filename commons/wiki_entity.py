@@ -1,5 +1,6 @@
 from commons.neo4j_storage import fetch_summaries
-from commons.pg_storage import fetch_wiki_mapping, fetch_predicate_metadata, fetch_wikidata_metadata
+from commons.pg_storage import fetch_wiki_mapping, fetch_predicate_metadata, fetch_wikidata_metadata, \
+    fetch_relief_summaries
 from commons.wiki_mapping import WikiMapping
 
 
@@ -21,10 +22,18 @@ class WikiEntity:
         if self._summaries:
             return self._summaries
         if not keep_results:
-            fetch_summaries(self.wikidata_id)
+            self._fetch_summaries()
             return
-        self._summaries = fetch_summaries(self.wikidata_id)
+        self._summaries = self._fetch_summaries()
         return self._summaries
+
+    def _fetch_summaries(self):
+        """Ground truth from the source chosen by SUMMARY_SOURCE: the authors' SUMMARY edges or RELIEF's."""
+        from graph_generator.config import Config
+        config = Config()
+        if config.summary_source == 'relief':
+            return fetch_relief_summaries(self.wikidata_id, config.relief_run_id)
+        return fetch_summaries(self.wikidata_id)
 
     def get_detailed_summaries(self):
         if not self._summaries:

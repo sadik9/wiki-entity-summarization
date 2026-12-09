@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import logging
 import os
 from dotenv import load_dotenv
 
@@ -19,9 +20,21 @@ class Config(metaclass=SingletonMeta):
     arguments = {
         'min_valid_summary_edges': {
             'name': 'min_valid_summary_edges',
-            'default': 5,
+            'default': None,
             'type': int,
-            'help': "Minimum number of valid summaries for a seed ndoe"
+            'help': "Minimum number of valid summaries for a seed node (default: 5 for SUMMARY_SOURCE=wikes, as in "
+                    "WikES 1.0.x; 10 for relief, RELIEF ground-truth policy §8)"
+        },
+        'summary_source': {
+            'name': 'summary_source',
+            'default': 'wikes',
+            'help': "Ground truth to build the datasets from: wikes (the authors' SUMMARY edges in Neo4j) or relief "
+                    "(the relief_summaries table in PostgreSQL, run RELIEF_RUN_ID)"
+        },
+        'relief_run_id': {
+            'name': 'relief_run_id',
+            'default': None,
+            'help': "RELIEF run whose summaries are used when SUMMARY_SOURCE=relief"
         },
         'random_walk_depth_len': {
             'name': 'random_walk_depth_len',
@@ -156,10 +169,28 @@ class Config(metaclass=SingletonMeta):
                 self.parser.add_argument(f"{v['name']}", type=arg_type, nargs='?', help=v['help'])
 
         self.args = self.parser.parse_args()
+        if self.args.summary_source not in ('wikes', 'relief'):
+            self.parser.error(f"SUMMARY_SOURCE must be wikes or relief, not {self.args.summary_source!r}")
+        if self.args.summary_source == 'relief' and not self.args.relief_run_id:
+            self.parser.error("SUMMARY_SOURCE=relief needs RELIEF_RUN_ID (a run_id in relief_summaries)")
+        if self.args.summary_source == 'relief' and (self.args.min_valid_summary_edges or 10) < 10:
+            logging.getLogger(__name__).warning(
+                f"MIN_VALID_SUMMARY_EDGES={self.args.min_valid_summary_edges} with SUMMARY_SOURCE=relief: the RELIEF "
+                f"policy (§8) drops roots below 10 summaries")
 
     @property
     def min_valid_summary_edges(self) -> int:
-        return self.args.min_valid_summary_edges
+        if self.args.min_valid_summary_edges is not None:
+            return self.args.min_valid_summary_edges
+        return 10 if self.summary_source == 'relief' else 5
+
+    @property
+    def summary_source(self) -> str:
+        return self.args.summary_source
+
+    @property
+    def relief_run_id(self) -> str | None:
+        return self.args.relief_run_id
 
     @property
     def random_walk_depth_len(self) -> int:

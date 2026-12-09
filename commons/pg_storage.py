@@ -246,3 +246,12 @@ def mark_wikipedia_page_process_failed(root_wikipedia_id, cursor):
                        (root_wikipedia_id,))
     except (Exception, psycopg2.DatabaseError) as error:
         print("Error while updating processed field", error)
+
+
+@manage_pg_cursor
+def fetch_relief_summaries(wikidata_id: str, run_id: str, cursor) -> list[tuple[str, str, str]]:
+    """RELIEF ground truth of one root (relief_summaries, written by `relief summarise`) as (s, p, o) triples,
+    in the same shape as neo4j_storage.fetch_summaries."""
+    cursor.execute("SELECT s, p, o FROM relief_summaries WHERE run_id = %s AND root = %s ORDER BY s, p, o;",
+                   (run_id, wikidata_id))
+    return [(s, p, o) for s, p, o in cursor.fetchall()]
